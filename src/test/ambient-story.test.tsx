@@ -2,6 +2,8 @@ import { MotionConfig } from "framer-motion";
 import { act, render, waitFor } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 
+import App from "@/App";
+import { storyUrl } from "@/content/heroArtwork";
 import {
   AmbientStoryChapter,
   AmbientStorySequence,
@@ -42,7 +44,7 @@ describe("ambient story sequence", () => {
     const { container } = render(
       <MotionConfig reducedMotion="user">
         <AmbientStorySequence>
-          <AmbientStoryChapter scene="contact"><section>Waitlist</section></AmbientStoryChapter>
+          <AmbientStoryChapter scene="contact"><section>Print materials</section></AmbientStoryChapter>
           <AmbientStoryChapter scene="discovery"><section>Discovery</section></AmbientStoryChapter>
         </AmbientStorySequence>
       </MotionConfig>,
@@ -61,6 +63,17 @@ describe("ambient story sequence", () => {
       expect(scenes).toHaveLength(2);
       scenes.forEach((scene) => expect(scene.style.transform).toBe(""));
     });
+  });
+
+  it("keeps the story, farm information and print tools together while leaving the FAQ separate", () => {
+    const { container } = render(<App />);
+    const sequence = container.querySelector('[data-testid="ambient-story-sequence"]');
+    expect(sequence).toHaveAttribute("data-ambient-story-active", "discovery");
+    expect(sequence?.querySelector('[data-ambient-story-chapter="discovery"]')).toHaveTextContent("Jedziesz po jabłka.");
+    expect(sequence?.querySelector('[data-ambient-story-chapter="offer"] #dla-lokalnych-miejsc')).not.toBeNull();
+    expect(sequence?.querySelector('[data-ambient-story-chapter="contact"] #materialy')).not.toBeNull();
+    expect(container.querySelector("#faq")).not.toBeNull();
+    expect(sequence?.querySelector("#faq")).toBeNull();
   });
 
   it("renders one decorative responsive scene before scroll activation", () => {
@@ -83,6 +96,8 @@ describe("ambient story sequence", () => {
     expect(scenes).toHaveLength(1);
     expect(scenes[0]).toHaveAttribute("data-ambient-story-scene", "contact");
     expect(source).toHaveAttribute("media", "(min-width: 1024px)");
+    expect(source).toHaveAttribute("srcset", storyUrl("stol-1440.webp"));
+    expect(image).toHaveAttribute("src", storyUrl("stol-640.webp"));
     expect(image).toHaveAttribute("loading", "lazy");
     expect(image).toHaveAttribute("fetchpriority", "low");
     expect(image).toHaveAttribute("alt", "");
@@ -95,7 +110,7 @@ describe("ambient story sequence", () => {
     const { container } = render(
       <MotionConfig reducedMotion="never">
         <AmbientStorySequence>
-          <AmbientStoryChapter scene="contact"><section>Waitlist</section></AmbientStoryChapter>
+          <AmbientStoryChapter scene="contact"><section>Print materials</section></AmbientStoryChapter>
           <AmbientStoryChapter scene="discovery"><section>Discovery</section></AmbientStoryChapter>
           <AmbientStoryChapter scene="offer"><section>Offer</section></AmbientStoryChapter>
           <AmbientStoryChapter scene="contact"><section>Final</section></AmbientStoryChapter>
@@ -128,7 +143,7 @@ describe("ambient story sequence", () => {
     const { container } = render(
       <MotionConfig reducedMotion="never">
         <AmbientStorySequence>
-          <AmbientStoryChapter scene="contact"><section>Waitlist</section></AmbientStoryChapter>
+          <AmbientStoryChapter scene="contact"><section>Print materials</section></AmbientStoryChapter>
           <AmbientStoryChapter scene="discovery"><section>Discovery</section></AmbientStoryChapter>
         </AmbientStorySequence>
       </MotionConfig>,

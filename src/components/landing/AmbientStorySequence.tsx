@@ -1,3 +1,4 @@
+import { storyUrl } from "@/content/heroArtwork";
 import {
   createContext,
   useContext,
@@ -50,7 +51,7 @@ export function AmbientStorySequence({ children, initialScene = "contact" }: Amb
     preloader.onerror = () => {
       if (!cancelled) setRequestedScene(visibleScene);
     };
-    preloader.src = `${import.meta.env.BASE_URL}${source}`;
+    preloader.src = storyUrl(source);
 
     if (typeof preloader.decode === "function") {
       void preloader.decode().then(reveal, () => undefined);
@@ -104,10 +105,10 @@ export function AmbientStorySequence({ children, initialScene = "contact" }: Amb
               >
                 <source
                   media="(min-width: 1024px)"
-                  srcSet={`${import.meta.env.BASE_URL}${scene.desktopSrc}`}
+                  srcSet={storyUrl(scene.desktopSrc)}
                 />
                 <img
-                  src={`${import.meta.env.BASE_URL}${scene.mobileSrc}`}
+                  src={storyUrl(scene.mobileSrc)}
                   alt=""
                   width="960"
                   height="640"

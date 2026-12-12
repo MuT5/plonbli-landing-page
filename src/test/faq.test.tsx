@@ -12,20 +12,18 @@ describe("FAQ accordion", () => {
       </MotionConfig>,
     );
 
-    const question = screen.getByRole("button", {
-      name: "Czy korzystanie z\u00A0aplikacji Od\u00A0Swoich będzie bezpłatne?",
-    });
+    const name = /^Czy korzystanie z\s+Od\s+Swoich\.pl będzie bezpłatne\?$/;
+    const question = screen.getByRole("button", { name });
 
     expect(question).toHaveAttribute("aria-expanded", "false");
 
     fireEvent.click(question);
 
     expect(question).toHaveAttribute("aria-expanded", "true");
-    const answer = screen.getByRole("region", {
-      name: "Czy korzystanie z\u00A0aplikacji Od\u00A0Swoich będzie bezpłatne?",
-    });
+    const answer = screen.getByRole("region", { name });
 
-    expect(answer).toHaveTextContent("Korzystanie z aplikacji Od Swoich będzie bezpłatne");
+    expect(answer).toHaveTextContent("Korzystanie z mapy, założenie profilu gospodarstwa i dodawanie ofert będą bezpłatne.");
+    expect(question).toHaveAttribute("aria-controls", answer.id);
     expect(answer).toHaveAttribute("aria-hidden", "false");
 
     fireEvent.click(question);

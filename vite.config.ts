@@ -31,9 +31,12 @@ function renderSiteMetadata() {
     tag("description", metadata.description),
     tag("author", metadata.author),
     `<link rel="canonical" href="${escapeHtml(metadata.canonicalUrl)}" />`,
-    `<link rel="icon" type="image/png" sizes="48x48" href="${metadata.icons.favicon48}" />`,
-    `<link rel="icon" type="image/png" sizes="96x96" href="${metadata.icons.favicon96}" />`,
+    `<link rel="icon" href="${metadata.icons.favicon}" sizes="16x16 24x24 32x32 48x48 64x64 128x128 256x256" />`,
+    ...metadata.icons.pngSizes.map((size) =>
+      `<link rel="icon" type="image/png" sizes="${size}x${size}" href="/branding/favicon-${size}.png" />`),
+    `<link rel="icon" type="image/svg+xml" sizes="any" href="${metadata.icons.vector}" />`,
     `<link rel="apple-touch-icon" sizes="180x180" href="${metadata.icons.appleTouchIcon}" />`,
+    '<link rel="manifest" href="/site.webmanifest" />',
     property("og:title", metadata.openGraph.title),
     property("og:description", metadata.openGraph.description),
     property("og:type", metadata.openGraph.type),
@@ -48,8 +51,8 @@ function renderSiteMetadata() {
     tag("twitter:card", metadata.twitter.card),
     tag("twitter:title", metadata.twitter.title),
     tag("twitter:description", metadata.twitter.description),
-    tag("twitter:image", image.url),
-    tag("twitter:image:alt", image.alt),
+    tag("twitter:image", metadata.twitter.image.url),
+    tag("twitter:image:alt", metadata.twitter.image.alt),
     `<script type="application/ld+json">${structuredData}</script>`,
   ].join("\n    ");
 }
@@ -60,6 +63,11 @@ function siteMetadataPlugin(): Plugin {
     configureServer(server) {
       server.middlewares.use((request, response, next) => {
         const pathname = request.url?.split("?", 1)[0];
+
+        // The print editor is an independent static page, not a route of the landing app.
+        if (pathname === "/na-targ/") {
+          request.url = request.url?.replace("/na-targ/", "/na-targ/index.html");
+        }
 
         if (pathname === "/robots.txt") {
           response.statusCode = 200;

@@ -12,6 +12,7 @@ export const siteConfig = {
     howItWorks: "#jak-to-dziala",
     forLocals: "#dla-szukajacych-lokalnie",
     forLocalPlaces: "#dla-lokalnych-miejsc",
+    materials: "#materialy",
     faq: "#faq",
   },
   social: siteMetadata.socialProfiles,

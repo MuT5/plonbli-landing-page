@@ -12,8 +12,11 @@ const ctas: readonly CtaContent[] = [
 ];
 
 describe("landing content contract", () => {
-  it("guides visitors into the atlas without inviting them to subscribe", () => {
+  it("guides visitors to the map explanation without inviting them to subscribe", () => {
     expect(siteConfig.links.howItWorks).toBe("#jak-to-dziala");
+    expect(siteConfig.links.materials).toBe("#materialy");
+    expect(landingContent.hero.title).toBe("Dobre jedzenie zbliża ludzi.");
+    expect(landingContent.hero.titleLines).toEqual(["Dobre jedzenie", "zbliża ludzi."]);
     expect(landingContent.hero.primaryCta.target).toBe("howItWorks");
     expect(landingContent.forLocalPlaces.cta.target).toBe("faq");
     expect(JSON.stringify(landingContent)).not.toMatch(/newsletter|lista-oczekujacych|powiadom mnie|zostaw.{0,12}e-mail/i);
@@ -25,20 +28,20 @@ describe("landing content contract", () => {
     }
   });
 
-  it("can change the featured story without changing the brand or journey", () => {
-    const ceramic = (stem: string, label: string) => ({
-      desktopSrc: `ceramika/${stem}-960.webp`, mobileSrc: `ceramika/${stem}-640.webp`, label, alt: label,
+  it("can change the featured orchard without changing the brand or journey", () => {
+    const orchard = (stem: string, label: string) => ({
+      desktopSrc: `${stem}-960.webp`, mobileSrc: `${stem}-640.webp`, label, alt: label,
     });
     const edition: LaunchCategory = {
-      hero: { lead: "Poznaj lokalną ceramikę.", asset: "ceramika/wejscie", alt: "Wejście do zakładu garncarskiego." },
-      why: ["Za otwartymi drzwiami wiruje koło garncarskie."],
+      hero: { lead: "Poznaj rodzinny sad.", asset: "sad", alt: "Wejście do sadu." },
+      why: ["Za zakrętem rosną stare jabłonie."],
       storyImages: {
-        discovery: ceramic("drzwi", "Drzwi garncarni"), offer: ceramic("kubek", "Kubek z gliny"), contact: ceramic("rozmowa", "Rozmowa z garncarką"),
+        discovery: orchard("drzewa", "Jabłonie"), offer: orchard("owoce", "Szare renety"), contact: orchard("spotkanie", "Odbiór jabłek"),
       },
-      whoCanJoin: "Osoby, które tworzą ceramikę.",
-      availableOffer: "Kubki i miski.",
-      searchTitle: "Mapa lokalnej ceramiki",
-      searchDescription: "Lokalna ceramika i kontakt z osobami, które ją tworzą.",
+      whoCanJoin: "Sadownicy.",
+      availableOffer: "Jabłka i soki.",
+      searchTitle: "Mapa lokalnych sadów",
+      searchDescription: "Znajdź sad blisko domu.",
     };
     const content = createLandingContent(edition);
 
@@ -48,24 +51,27 @@ describe("landing content contract", () => {
     expect(content.howItWorks).toEqual(landingContent.howItWorks);
     expect(content.hero.description).toBe(edition.hero.lead);
     expect(content.hero.imageAlt).toBe(edition.hero.alt);
-    expect(content.hero.imageLinkLabel).toBe(landingContent.hero.imageLinkLabel);
+    expect(content.hero.primaryCta).toEqual(landingContent.hero.primaryCta);
     expect(content.why.paragraphs).toEqual(edition.why);
     expect(content.faq.items.find(({ id }) => id === "who-can-join")?.answer).toBe(edition.whoCanJoin);
+    expect(content.faq.items.find(({ id }) => id === "available-products")?.answer).toBe("Jabłka i\u00A0soki.");
     expect(createStoryScenes(edition).map(({ desktopSrc, alt }) => ({ desktopSrc, alt }))).toEqual(
       Object.values(edition.storyImages).map(({ desktopSrc, alt }) => ({ desktopSrc, alt })),
     );
-    expect(JSON.stringify(content)).not.toMatch(/piekar|miód|pasiek|jedzeni|gospodarstw|march|rzodkiew|tunel|warzyw/i);
+    // Decorative artwork filenames are independent of the edition's visible copy.
+    const copy = JSON.stringify(content, (key, value) => key === "art" ? undefined : value);
+    expect(copy).not.toMatch(/piekar|miód|march|rzodkiew|pomidor|warzyw|truskawk/i);
   });
 
   it("does not expose a test application URL or an appUrl setting", () => {
     const serializedConfig = JSON.stringify(siteConfig).toLowerCase();
 
-    expect(serializedConfig).not.toContain("plonbliapp.vercel.app");
+    expect(serializedConfig).not.toMatch(/plonbliapp\.vercel\.app|beta\.|app\.odswoich\.pl/);
     expect(Object.prototype.hasOwnProperty.call(siteConfig, "appUrl")).toBe(false);
   });
 
   it("keeps public copy clear of transactional and disallowed wording", () => {
-    const publicCopy = JSON.stringify(landingContent).toLowerCase();
+    const publicCopy = JSON.stringify(landingContent).toLowerCase().replace(/\s+/gu, " ");
     const disallowedPhrases = [
       "producent",
       "pracowni",
@@ -77,7 +83,7 @@ describe("landing content contract", () => {
       "checkout",
       "marketplace",
       "sprzedawaj",
-      "od swoich nie jest sklepem",
+      "od swoich.pl nie jest sklepem",
       "nie obsługuje płatności",
       "nie przejmuje płatności",
     ];
@@ -104,10 +110,11 @@ describe("landing content contract", () => {
     expect(new Set(steps.map((step) => step.id)).size).toBe(3);
   });
 
-  it("states that Od Swoich will be free without limiting the promise to launch", () => {
+  it("states that the map, farm profiles and offers will be free beyond launch", () => {
     const freeAccess = landingContent.faq.items.find((item) => item.id === "free-access");
 
-    expect(freeAccess?.answer).toContain("Korzystanie z\u00A0aplikacji Od\u00A0Swoich będzie bezpłatne");
+    expect(freeAccess?.answer).toContain("Korzystanie z\u00A0mapy, założenie profilu gospodarstwa i\u00A0dodawanie ofert będą bezpłatne");
+    expect(freeAccess?.answer).toContain("Nie pobieramy prowizji");
     expect(freeAccess?.answer.toLowerCase()).not.toContain("na start");
   });
 

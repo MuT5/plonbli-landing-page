@@ -1,17 +1,11 @@
-import { ArrowDownRight, Map, MapPin } from "lucide-react";
+import { Heart, Sunrise } from "lucide-react";
 
 import CtaLink from "@/components/landing/CtaLink";
-import { siteConfig } from "@/config/site";
-import { heroImageUrl } from "@/content/heroArtwork";
+import { imageSet, storyUrl } from "@/content/heroArtwork";
 import { landingContent } from "@/content/landing.pl";
 import { launchCategory } from "@/content/launchCategory";
 
-const sizes = "(min-width: 1440px) 690px, (min-width: 900px) 51vw, calc(100vw - 2.5rem)";
-const portrait = "(max-width: 639px) and (orientation: portrait)";
-
-function imageSet(stem: string, widths: number[], ext: string) {
-  return widths.map((w) => `${heroImageUrl(stem, w, ext)} ${w}w`).join(", ");
-}
+const sizes = "(min-width: 1600px) 864px, (min-width: 900px) 54vw, 100vw";
 
 export default function HeroSection() {
   const hero = landingContent.hero;
@@ -21,32 +15,30 @@ export default function HeroSection() {
     <section aria-labelledby="atlas-title" className="atlas-intro">
       <div className="site-container atlas-spread">
         <div className="atlas-intro-copy">
-          <p className="atlas-kicker"><MapPin aria-hidden="true" />{hero.eyebrow}</p>
-          <h1 id="atlas-title"><span>{hero.titleLines[0]}</span>{" "}<span>{hero.titleLines[1]}</span></h1>
+          <p className="atlas-kicker"><Sunrise aria-hidden="true" />{hero.eyebrow}</p>
+          <h1 id="atlas-title">
+            <span>{hero.titleLines[0]}</span>{" "}
+            <em>{hero.titleLines[1]}
+              <svg aria-hidden="true" viewBox="0 0 220 14" fill="currentColor">
+                <path d="M1 11C40 1 124-3 194 5Q231 11 213 12C139 5 78 5 1 13Z" />
+                <path d="M58 10Q141 3 202 14Q133 7 58 11Z" />
+              </svg>
+            </em>
+          </h1>
           <p className="atlas-deck">{hero.description}</p>
           <div className="atlas-actions">
             <CtaLink content={hero.primaryCta} />
+            <span className="project-note"><Heart aria-hidden="true" />{hero.projectNote}</span>
           </div>
         </div>
-        <figure className="atlas-cover">
-          <div className="atlas-cover-image">
-            <picture>
-              <source media={portrait} type="image/avif" srcSet={imageSet(stem + "-portrait", [640, 960], "avif")} sizes={sizes} />
-              <source media={portrait} type="image/webp" srcSet={imageSet(stem + "-portrait", [640, 960], "webp")} sizes={sizes} />
-              <source type="image/avif" srcSet={imageSet(stem, [768, 1280, 1536], "avif")} sizes={sizes} />
-              <img className="hero-image" src={heroImageUrl(stem, 1280, "webp")} srcSet={imageSet(stem, [768, 1280, 1536], "webp")}
-                sizes={sizes} alt={hero.imageAlt} width="1536" height="1024" loading="eager" decoding="async" {...{ fetchpriority: "high" }} />
-            </picture>
-          </div>
-          <figcaption>
-            <a href={siteConfig.links.howItWorks} className="atlas-caption-link">
-              <Map className="atlas-caption-icon" aria-hidden="true" strokeWidth={1.8} />
-              <span>{hero.imageLinkLabel}</span>
-              <ArrowDownRight className="atlas-caption-arrow" aria-hidden="true" />
-            </a>
-          </figcaption>
-        </figure>
       </div>
+      <figure className="atlas-cover">
+        <picture className="atlas-cover-image">
+          <source type="image/avif" srcSet={imageSet(stem, [640, 1055], "avif")} sizes={sizes} />
+          <img className="hero-image" src={storyUrl(stem + "-1055.webp")} srcSet={imageSet(stem, [640, 1055], "webp")}
+            sizes={sizes} alt={hero.imageAlt} width="1055" height="1491" loading="eager" decoding="async" {...{ fetchpriority: "high" }} />
+        </picture>
+      </figure>
     </section>
   );
 }

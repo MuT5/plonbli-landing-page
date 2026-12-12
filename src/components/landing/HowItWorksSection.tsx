@@ -1,3 +1,4 @@
+import { storyUrl } from "@/content/heroArtwork";
 import { useEffect, useRef } from "react";
 
 import LandingIcon from "@/components/landing/LandingIcon";
@@ -8,18 +9,17 @@ import { atlasScrollState } from "@/lib/atlas-scroll";
 import "./atlas-story.css";
 
 function ScenePicture({ scene, decorative = false }: { scene: StoryScene; decorative?: boolean }) {
-  const base = import.meta.env.BASE_URL;
-  const mobile = base + scene.mobileSrc;
-  const desktop = base + scene.desktopSrc;
-  const srcSet = (url: string, wide: string) => `${url} 640w, ${wide} 960w`;
+  const srcSet = (format: string) => [scene.mobileSrc, scene.desktopSrc]
+    .map((file, i) => storyUrl(file.replace(/webp$/, format)) + (i ? " 960w" : " 640w"))
+    .join(", ");
   return (
     <picture>
       <source
         type="image/avif"
-        srcSet={srcSet(mobile.replace(/\.webp$/, ".avif"), desktop.replace(/\.webp$/, ".avif"))}
+        srcSet={srcSet("avif")}
         sizes="(min-width: 900px) 46vw, 92vw"
       />
-      <img src={mobile} srcSet={srcSet(mobile, desktop)} sizes="(min-width: 900px) 46vw, 92vw"
+      <img src={storyUrl(scene.mobileSrc)} srcSet={srcSet("webp")} sizes="(min-width: 900px) 46vw, 92vw"
         alt={decorative ? "" : scene.alt} width="960" height="640" loading="lazy" decoding="async" />
     </picture>
   );

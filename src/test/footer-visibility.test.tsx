@@ -18,7 +18,7 @@ describe("site footer visibility", () => {
     expect(socialLinks[0]).toHaveAttribute("href", "https://x.com/odswoich");
     expect(socialLinks[0]).toHaveTextContent("@odswoich");
     expect(socialLinks[0].querySelector("svg.site-footer-social-mark")).toHaveAttribute("aria-hidden", "true");
-    const telegram = within(footer).getByRole("link", { name: "Grupa na Telegramie (Od Swoich)" });
+    const telegram = within(footer).getByRole("link", { name: /^Grupa na Telegramie \(Od\s+Swoich\.pl\)$/ });
     expect(telegram).toHaveAttribute("href", "https://t.me/OdSwoich");
     expect(telegram).toHaveTextContent("Grupa na Telegramie");
     for (const { ariaLabel, href } of siteConfig.social) {

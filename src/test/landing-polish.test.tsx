@@ -10,14 +10,15 @@ describe("landing component polish", () => {
   it("links the new brand to the top and keeps the mobile menu closed initially", () => {
     const { container } = render(<SiteHeader />);
 
-    const home = screen.getByRole("link", { name: "Strona główna serwisu Od Swoich" });
+    const home = screen.getByRole("link", { name: /^Strona główna serwisu Od\s+Swoich\.pl$/ });
     expect(home).toHaveAttribute("href", "#start");
-    expect(home).toHaveTextContent("Od Swoich");
+    expect(home.querySelector("img")).toHaveAttribute("src", "/branding/odswoich-logo-poziome-color.svg");
     const menu = screen.getByRole("button", { name: "Otwórz menu" });
     const panel = document.getElementById(menu.getAttribute("aria-controls") ?? "");
     expect(menu).toHaveAttribute("aria-expanded", "false");
     expect(panel).toHaveAttribute("aria-hidden", "true");
     expect(panel?.querySelector('[href="#faq"]')).toHaveAttribute("tabindex", "-1");
+    expect(panel?.querySelector('[href="#materialy"]')).toHaveAttribute("tabindex", "-1");
     expect(screen.queryByRole("navigation", { name: "Nawigacja mobilna" })).not.toBeInTheDocument();
     expect(container.querySelector('a[href="#lista-oczekujacych"]')).toBeNull();
   });
@@ -84,19 +85,24 @@ describe("landing component polish", () => {
     const details = container.querySelector("details");
     expect(details?.querySelector("summary")).toHaveTextContent("Menu");
     expect(details?.querySelector('[href="#faq"]')).toHaveTextContent("FAQ");
+    expect(details?.querySelector('[href="#materialy"]')).toHaveTextContent("Materiały do druku");
     expect(container.querySelector("header")).toHaveAttribute("data-static", "true");
     expect(container.querySelector("button")).not.toBeInTheDocument();
   });
 
-  it("keeps local benefit cards visually non-interactive", () => {
+  it("presents the three local benefits as non-interactive information", () => {
     const { container } = render(
       <MotionConfig reducedMotion="never">
         <ForLocalsSection />
       </MotionConfig>,
     );
 
-    expect(container.querySelectorAll(".benefit-card")).toHaveLength(3);
-    expect(container.querySelector(".lucide-arrow-down-right")).not.toBeInTheDocument();
+    const benefits = screen.getAllByRole("article");
+    expect(benefits).toHaveLength(3);
+    expect(benefits.map(benefit => within(benefit).getByRole("heading").textContent))
+      .toEqual(["Blisko Ciebie", "Bez pośredników", "Bez prowizji"]);
+    for (const benefit of benefits) expect(benefit.querySelector("img")).toHaveAttribute("alt", "");
+    expect(container.querySelector("a, button, .lucide-arrow-down-right")).not.toBeInTheDocument();
   });
 
   it("preserves old audience bookmarks at the new local-places section", () => {

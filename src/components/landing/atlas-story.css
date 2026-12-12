@@ -21,8 +21,8 @@
 .atlas-story-stage, .atlas-static-frame {
   isolation: isolate;
   overflow: hidden;
-  background: #202b2b;
-  border-radius: .375rem;
+  background: var(--color-brand);
+  border-radius: .85rem;
 }
 .atlas-story-stage {
   position: sticky;
@@ -37,11 +37,13 @@
 .atlas-story-layer[data-storyboard-scene="contact"] img,
 .atlas-static-frame[data-static-scene="contact"] img { object-position: 60% 50%; }
 
+.atlas-story-layer[data-storyboard-scene="offer"] img,
+.atlas-static-frame[data-static-scene="offer"] img { object-position: center 70%; }
 .atlas-route {
   position: absolute; left: clamp(.6rem, 1.4vw, 1.1rem); bottom: clamp(.6rem, 1.4vw, 1.1rem);
   width: clamp(4.5rem, 6.5vw, 6.25rem); height: auto;
-  background: var(--color-surface, #f5f6f2); color: var(--color-ink, #202b2b);
-  border-radius: .125rem;
+  background: var(--color-surface); color: var(--color-ink);
+  border-radius: 2rem;
 }
 .atlas-route-ink { stroke-dashoffset: var(--atlas-route-remaining, .92); }
 
@@ -56,7 +58,7 @@
 .atlas-story-copy { max-inline-size: 32rem; padding-block: 1.25rem; }
 .atlas-step-index {
   display: flex; align-items: center; gap: .55rem; margin: 0 0 .9rem;
-  color: var(--color-ink-muted); font-size: .9rem; letter-spacing: .025em; font-weight: 600;
+  color: var(--color-ink-muted); font-size: .9rem; letter-spacing: .025em; font-weight: 700;
 }
 .atlas-step-number {
   display: inline-flex; flex: none; align-items: center; gap: .55rem;
@@ -69,8 +71,8 @@
 .atlas-step-icon { inline-size: 1.15rem; block-size: 1.15rem; flex: none; color: var(--color-brand); }
 .atlas-story-copy h3 {
   max-inline-size: 17ch; margin: 0; color: var(--color-ink);
-  font-family: var(--font-titles); font-weight: 600;
-  font-size: clamp(2.05rem, 3.4vw, 3.45rem); letter-spacing: -.022em; line-height: 1.1;
+  font-family: var(--font-titles); font-weight: 700;
+  font-size: clamp(1.875rem, 3vw, 3.1rem); letter-spacing: -.022em; line-height: 1.1;
 }
 .atlas-step-description {
   max-inline-size: 41ch; margin: 1.05rem 0 0; color: var(--color-ink-muted);

@@ -24,34 +24,42 @@ export interface LaunchCategory {
 
 export const launchCategory: LaunchCategory = {
   hero: {
-    lead: "Tworzymy mapę lokalnych gospodarstw. W aplikacji Od\u00a0Swoich sprawdzisz, gdzie kupić warzywa prosto od rolnika, owoce z sadu czy miód z pasieki.",
-    asset: "landing/atlas-garden-morning",
-    alt: "Akwarela: trzy osoby zbierają marchew na grządkach. Za nimi widać dom, ceglaną stodołę i tunel foliowy.",
+    lead: "Tworzymy mapę lokalnych gospodarstw. Sprawdzisz, co jest dostępne w okolicy, i umówisz odbiór bezpośrednio z gospodarzem.",
+    asset: "ogrod",
+    alt: "Gospodyni i jej gościni rozmawiają przy skrzynce świeżo zebranych pomidorów i marchwi.",
   },
   why: [
-    "Co rano mijasz ten sam zjazd z głównej drogi. Któregoś dnia sąsiadka przynosi z tamtego gospodarstwa świeże rzodkiewki. Dopiero wtedy dowiadujesz się, że tuż za zakrętem ktoś uprawia warzywa.",
-    "Od\u00a0Swoich powstaje po to, żeby takie miejsca łatwiej było znaleźć. Jeszcze przed wyjazdem sprawdzisz ofertę i zapytasz o odbiór.",
+    "W sadzie słyszysz, że do szarlotki najlepiej połączyć dwie odmiany. Jedna zachowa kształt, a druga rozpadnie się w mus. Sadowniczka zdradza, jak piecze swoją.",
+    "Następnym razem jedziesz już do kogoś znajomego.",
   ],
   storyImages: {
     discovery: {
-      desktopSrc: "landing/atlas-garden-entry-960.webp", mobileSrc: "landing/atlas-garden-entry-640.webp",
-      label: "Blisko ciebie", alt: "Otwarta drewniana brama pod jabłonią. Za nią polna droga prowadzi między grządkami na podwórze.",
+      desktopSrc: "koszyk-1440.webp", mobileSrc: "koszyk-640.webp",
+      label: "W okolicy", alt: "Kosz warzyw i truskawek na stole w ogrodzie.",
       stepArtwork: {
-        desktopSrc: "landing/atlas-garden-entry-phone-960.webp", mobileSrc: "landing/atlas-garden-entry-phone-640.webp",
-        alt: "Telefon pokazuje mapę Od Swoich z pinezką na gospodarstwie. Za nim widać to samo podwórze z drewnianą bramą i ceglaną stodołą.",
+        desktopSrc: "mapa-960.webp", mobileSrc: "mapa-640.webp",
+        alt: "Mężczyzna sprawdza na telefonie położenie sadu zaznaczonego na mapie.",
       },
     },
     offer: {
-      desktopSrc: "landing/atlas-garden-harvest-960.webp", mobileSrc: "landing/atlas-garden-harvest-640.webp",
-      label: "Prosto z grządki", alt: "Dłonie układają pęczek marchwi w drewnianej skrzynce obok buraków i kalarepy.",
+      desktopSrc: "furtka-1440.webp", mobileSrc: "furtka-640.webp",
+      label: "W sezonie", alt: "Przy ogrodowej furtce gospodarz podaje sąsiadce pomidora.",
+      stepArtwork: {
+        desktopSrc: "skrzynka-960.webp", mobileSrc: "skrzynka-640.webp",
+        alt: "Dłonie wybierają dojrzałe jabłka z drewnianej skrzynki w sadzie.",
+      },
     },
     contact: {
-      desktopSrc: "landing/atlas-garden-meeting-960.webp", mobileSrc: "landing/atlas-garden-meeting-640.webp",
-      label: "Kontakt przed odbiorem", alt: "Gospodyni rozmawia z sąsiadem przy stole. Między nimi stoi skrzynka ze świeżą marchwią.",
+      desktopSrc: "stol-1440.webp", mobileSrc: "stol-640.webp",
+      label: "Bez pośredników", alt: "Cztery osoby przy wspólnym stole w ogrodzie.",
+      stepArtwork: {
+        desktopSrc: "sad-960.webp", mobileSrc: "sad-640.webp",
+        alt: "Sadowniczka pokazuje jabłko mężczyźnie z wiklinowym koszem.",
+      },
     },
   },
-  whoCanJoin: "Swoje miejsce będą mogły zgłosić osoby prowadzące gospodarstwa, sady, pasieki, piekarnie i serowarnie. Zgłoszenia nie są jeszcze otwarte. Sposób dołączenia podamy na tej stronie.",
-  availableOffer: "Na mapie pokażemy lokalne produkty spożywcze dostępne u źródła. Zależnie od sezonu mogą to być marchew, kalarepa i rzodkiewki z gospodarstwa, owoce prosto z sadu czy miód z pasieki.",
-  searchTitle: "Mapa lokalnych gospodarstw i produktów",
-  searchDescription: "Od Swoich to powstająca mapa lokalnych gospodarstw. Sprawdzisz, gdzie kupić warzywa prosto od rolnika i inne lokalne produkty spożywcze.",
+  whoCanJoin: "Na początek zapraszamy gospodarstwa, sady, pasieki, piekarnie i serowarnie. Zgłoszenia nie są jeszcze otwarte. Sposób dołączenia podamy na tej stronie.",
+  availableOffer: "To zależy od miejsca i pory roku. Wiosną możesz trafić na pierwsze rzodkiewki, latem na truskawki i pomidory, a jesienią na jabłka prosto z sadu. W pasiece warto zapytać o miód z ostatniego miodobrania.",
+  searchTitle: "Mapa lokalnych gospodarstw, sadów i pasiek",
+  searchDescription: "Dobre jedzenie zbliża ludzi. Tworzymy mapę lokalnych gospodarstw. Sprawdzisz, gdzie kupić warzywa prosto od rolnika, owoce z sadu i miód z pasieki.",
 };

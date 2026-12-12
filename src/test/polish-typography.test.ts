@@ -12,6 +12,7 @@ const nonVisualContentKeys = new Set([
   "target",
   "variant",
   "icon",
+  "art",
 ]);
 
 function collectVisibleStrings(value: unknown, key?: string): string[] {
@@ -51,8 +52,10 @@ describe("Polish typography", () => {
   it("protects every visible one-letter word in the landing copy", () => {
     const visibleCopy = collectVisibleStrings(landingContent);
 
-    expect(landingContent.hero.description).toContain("Od\u00A0Swoich");
-    expect(landingContent.hero.description).toContain("z\u00A0pasieki");
+    expect(landingContent.hero.eyebrow).toContain("i\u00A0wieś");
+    expect(landingContent.hero.description).toContain("w\u00A0okolicy");
+    expect(landingContent.faq.items.find(item => item.id === "free-access")?.question)
+      .toContain("z\u00A0Od\u202fSwoich.pl");
 
     for (const text of visibleCopy) {
       expect(text).not.toMatch(/(^|[\s([{„«])[aiouwzAIUOWZ] (?=\S)/u);

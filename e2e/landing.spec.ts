@@ -1,6 +1,5 @@
 import { expect, test, type Page } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
-import { launchCategory } from "../src/content/launchCategory";
 
 async function positionCard(page: Page, step: number, fraction: number, desktop = false) {
   return page.locator(`[data-story-card="${step}"]`).evaluate((card, settings) => {
@@ -24,17 +23,30 @@ test("renders the pre-launch story without inviting users to subscribe", async (
 
   await page.goto("/");
 
-  await expect(page.getByRole("heading", { level: 1, name: "Dobre rzeczy mają swój adres." })).toBeVisible();
-  await expect(page.getByRole("heading", { level: 2, name: "Można mieszkać tu od lat i nie znać tego miejsca." })).toBeVisible();
-  await expect(page.locator('[data-cta-id="hero-how-it-works"]')).toBeVisible();
-  await expect(page.locator('a[href*="plonbliapp.vercel.app"]')).toHaveCount(0);
+  await expect(page).toHaveTitle(/^Od\s+Swoich\.pl\b/);
+  await expect(page.locator('header img[src="/branding/odswoich-logo-poziome-color.svg"]')).toBeVisible();
+  await expect(page.getByRole("heading", { level: 1, name: "Dobre jedzenie zbliża ludzi." })).toBeVisible();
+  await expect(page.getByRole("heading", { level: 2, name: "Od mapy do spotkania" })).toBeVisible();
+  const action = page.locator('[data-cta-id="hero-how-it-works"]');
+  await expect(action).toBeVisible();
+  await expect(action).toHaveAccessibleName("Zobacz, jak to działa");
+  await expect(page.locator("section:has(h1) a")).toHaveCount(1);
   await expect(page.locator("html")).toHaveAttribute("lang", "pl-PL");
   await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", "https://odswoich.pl/");
   await expect(page.locator('meta[property="og:url"]')).toHaveAttribute("content", "https://odswoich.pl/");
-  const sharingImage = "https://odswoich.pl/landing/og-od-swoich.jpg";
-  await expect(page.locator('meta[property="og:image"]')).toHaveAttribute("content", sharingImage);
-  await expect(page.locator('meta[name="twitter:image"]')).toHaveAttribute("content", sharingImage);
+  await expect(page.locator('meta[property="og:image"]')).toHaveAttribute("content", "https://odswoich.pl/branding/og-odswoich-v5.jpg");
+  await expect(page.locator('meta[name="twitter:image"]')).toHaveAttribute("content", "https://odswoich.pl/branding/twitter-odswoich-v5.jpg");
   expect(consoleErrors).toEqual([]);
+});
+
+test("offers both print formats without linking to a beta app", async ({ page }) => {
+  await page.goto("/");
+  await expect(page.locator('a[href="/na-targ/"]')).toBeVisible();
+  await expect(page.locator('a[href="/na-targ/?format=ulotka"]')).toBeVisible();
+  const destinations = await page.locator('a[href]:not([href^="#"])').evaluateAll(links =>
+    links.map(link => link.getAttribute("href")!));
+  const allowed = ["/na-targ/", "/na-targ/?format=ulotka", "https://x.com/odswoich", "https://t.me/OdSwoich"];
+  expect(destinations.filter(href => !allowed.includes(href))).toEqual([]);
 });
 
 test("keeps mobile navigation, the story and FAQ usable without JavaScript", async ({ browser, baseURL }) => {
@@ -66,41 +78,27 @@ test("keeps mobile navigation, the story and FAQ usable without JavaScript", asy
   }
 });
 
-test("shows the whole farm watercolor and serves a phone-sized source in portrait", async ({ page }) => {
-  await page.setViewportSize({ width: 390, height: 844 });
-  await page.goto("/");
-
+test("keeps the responsive garden illustration in view in portrait and landscape", async ({ page }) => {
   const frame = page.locator(".atlas-cover-image");
   const image = page.locator(".hero-image");
-  const portraitLayout = await frame.evaluate((element) => {
-    const rect = element.getBoundingClientRect();
-    return {
-      clientWidth: document.documentElement.clientWidth,
-      left: rect.left,
-      right: rect.right,
-      width: rect.width,
-    };
-  });
-
-  expect(portraitLayout.left).toBeGreaterThanOrEqual(0);
-  expect(portraitLayout.right).toBeLessThanOrEqual(portraitLayout.clientWidth);
-  expect(portraitLayout.width).toBeLessThanOrEqual(portraitLayout.clientWidth);
-  await expect.poll(() => image.evaluate((el: HTMLImageElement) => el.currentSrc)).toContain("-portrait-");
-  await expect(image).toHaveCSS("object-fit", "contain");
-  await image.evaluate((el: HTMLImageElement) => el.decode());
-  expect(await image.evaluate((el: HTMLImageElement) => el.naturalWidth / el.naturalHeight)).toBeCloseTo(1.5, 2);
-
-  await page.setViewportSize({ width: 640, height: 360 });
-  await page.goto("/");
-
-  const landscapeLayout = await frame.evaluate((element) => {
-    const rect = element.getBoundingClientRect();
-    return { clientWidth: document.documentElement.clientWidth, left: rect.left, right: rect.right };
-  });
-
-  expect(landscapeLayout.left).toBeGreaterThanOrEqual(0);
-  expect(landscapeLayout.right).toBeLessThanOrEqual(landscapeLayout.clientWidth);
-  await expect.poll(() => image.evaluate((el: HTMLImageElement) => el.currentSrc)).toMatch(/atlas-garden-morning-\d+-[\w-]{8,}\.(avif|webp)$/);
+  for (const viewport of [{ width: 390, height: 844 }, { width: 640, height: 360 }]) {
+    await page.setViewportSize(viewport);
+    await page.goto("/");
+    await expect(image).toBeVisible();
+    await expect(image).toHaveCSS("object-fit", "cover");
+    await expect(image).toHaveAttribute("loading", "eager");
+    await expect(image).toHaveAttribute("fetchpriority", "high");
+    await expect(image).toHaveAttribute("srcset", /ogrod-640-\S+\.webp 640w,\s*\S*ogrod-1055-\S+\.webp 1055w/);
+    const source = await image.evaluate(async (el: HTMLImageElement) => {
+      await el.decode();
+      return { src: el.currentSrc, ratio: el.naturalWidth / el.naturalHeight };
+    });
+    expect(source.src).toMatch(/ogrod-(640|1055)-[\w-]{8,}\.(avif|webp)$/);
+    expect(source.ratio).toBeCloseTo(1055 / 1491, 2);
+    const bounds = (await frame.boundingBox())!;
+    expect(bounds.x).toBeGreaterThanOrEqual(0);
+    expect(bounds.x + bounds.width).toBeLessThanOrEqual(viewport.width);
+  }
 });
 
 test("keeps the route inside the photo and spaces mobile cards by the photo height", async ({ page }) => {
@@ -237,7 +235,7 @@ test("uses smooth section navigation unless reduced motion is requested", async 
   await page.emulateMedia({ reducedMotion: "no-preference" });
   await page.goto("/");
 
-  const storyLink = page.getByRole("link", { name: "Poznaj trzy kroki", exact: true });
+  const storyLink = page.getByRole("link", { name: "Zobacz, jak to działa", exact: true });
   const storySection = page.locator("#jak-to-dziala");
 
   await expect(storyLink).toHaveAttribute("href", "#jak-to-dziala");
@@ -351,9 +349,7 @@ test("animates FAQ answers while opening and closing", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "no-preference" });
   await page.goto("/");
 
-  const question = page.getByRole("button", {
-    name: "Czy korzystanie z aplikacji Od Swoich będzie bezpłatne?",
-  });
+  const question = page.getByRole("button", { name: /^Czy korzystanie z\s+Od\s+Swoich\.pl będzie bezpłatne\?$/ });
   const answer = page.locator('[data-faq-answer="free-access"]');
 
   await page.evaluate(() => {
@@ -397,17 +393,18 @@ test("animates FAQ answers while opening and closing", async ({ page }) => {
   await expect(answer).toHaveAttribute("aria-hidden", "false");
 });
 
-test("switches the ambient field story between audience sections", async ({ page }) => {
+test("switches the ambient artwork as readers reach each chapter", async ({ page }) => {
   await page.goto("/");
 
   const sequence = page.getByTestId("ambient-story-sequence");
   await expect(sequence).toHaveAttribute("data-ambient-story-active", "discovery");
-  for (const scene of ["discovery", "offer", "contact"] as const) {
+  const scenes = { discovery: "koszyk", offer: "furtka", contact: "stol" };
+  for (const [scene, artwork] of Object.entries(scenes)) {
     const chapter = page.locator(`[data-ambient-story-chapter="${scene}"]`);
     await chapter.evaluate(element => element.scrollIntoView({ block: "center", behavior: "instant" }));
     await expect(sequence).toHaveAttribute("data-ambient-story-active", scene);
     await expect(page.locator(`[data-ambient-story-scene="${scene}"] img`)).toHaveAttribute(
-      "src", `/${launchCategory.storyImages[scene].mobileSrc}`,
+      "src", new RegExp(`^/assets/${artwork}-\\d+-[\\w-]{8,}\\.(avif|webp)$`),
     );
   }
 });
@@ -417,8 +414,8 @@ test("uses three steps, a cohesive type system and a route inside the image", as
   const section = page.locator("#jak-to-dziala");
   await expect(section.locator("[data-story-step]")).toHaveCount(3);
   const firstStep = section.locator('[data-story-step="1"]');
-  await expect(firstStep.getByRole("heading", { name: "Odkryjesz miejsce na mapie" })).toHaveCount(1);
-  await expect(firstStep.locator(".atlas-step-description")).toHaveText(/^Po starcie aplikacji\s+Od\s+Swoich\b/);
+  await expect(firstStep.getByRole("heading", { name: "Znajdź gospodarstwo w okolicy" })).toHaveCount(1);
+  await expect(firstStep.locator(".atlas-step-description")).toHaveText(/^Na\s+mapie\b/);
   await expect(section.getByText("04", { exact: true })).toHaveCount(0);
   await expect(section.locator(".atlas-story-stage [data-testid='atlas-route']")).toHaveCount(1);
 
@@ -430,16 +427,16 @@ test("uses three steps, a cohesive type system and a route inside the image", as
     step: getComputedStyle(document.querySelector("[data-story-card] h3")!).fontFamily,
     loadedFaces: Array.from(document.fonts, face => face.status === "loaded" ? face.family : ""),
   }));
-  expect(fonts.body).toContain("Source Sans 3");
-  for (const family of [fonts.heading, fonts.section, fonts.step]) expect(family).toContain("Alegreya");
-  expect(fonts.loadedFaces.some(family => family.includes("Alegreya"))).toBe(true);
-  expect(fonts.loadedFaces.some(family => family.includes("Source Sans 3"))).toBe(true);
+  expect(fonts.body).toContain("Noto Sans");
+  for (const family of [fonts.heading, fonts.section, fonts.step]) expect(family).toContain("Noto Serif");
+  expect(fonts.loadedFaces.some(family => family.includes("Noto Serif"))).toBe(true);
+  expect(fonts.loadedFaces.some(family => family.includes("Noto Sans"))).toBe(true);
 });
 
 test("removes defensive disclaimers and the public contact email", async ({ page }) => {
   await page.goto("/");
 
-  for (const phrase of ["Od Swoich nie jest sklepem", "nie obsługuje płatności", "nie przejmuje płatności"]) {
+  for (const phrase of ["Od Swoich.pl nie jest sklepem", "nie obsługuje płatności", "nie przejmuje płatności"]) {
     await expect(page.getByText(phrase, { exact: false })).toHaveCount(0);
   }
 
@@ -450,7 +447,7 @@ test("removes defensive disclaimers and the public contact email", async ({ page
   const profiles = page.locator("footer .site-footer-social");
   await expect(profiles).toHaveCount(2);
   await expect(profiles.nth(0)).toHaveAttribute("href", "https://x.com/odswoich");
-  const telegram = page.locator("footer").getByRole("link", { name: "Grupa na Telegramie (Od Swoich)", exact: true });
+  const telegram = page.locator("footer").getByRole("link", { name: /^Grupa na Telegramie \(Od\s+Swoich\.pl\)$/ });
   await expect(telegram).toBeVisible();
   await expect(telegram).toHaveAttribute("href", "https://t.me/OdSwoich");
   const legacyLinks = page.locator('a[href*="plonbli" i], a[href*="1YkUnnggkF"]');

@@ -38,57 +38,82 @@
 
 .ambient-story-content { position: relative; }
 
-.ambient-story-chapter + .ambient-story-chapter {
-  padding-top: clamp(4rem, 14svh, 11rem);
+.ambient-story-chapter {
+  padding-top: clamp(8rem, 30svh, 21rem);
 }
 
 .ambient-story-chapter > section { background-color: var(--color-surface); }
 .ambient-story-chapter > :is(#faq, #dla-lokalnych-miejsc) { background-color: var(--color-ivory); }
 
-.benefit-card,
-.local-places-benefit-card {
+.principles { background: var(--color-ivory); border-block: 1px solid var(--color-border); }
+.principles .site-container { display: grid; grid-template-columns: repeat(3, 1fr); padding-block: clamp(2rem, 3.2vw, 3.5rem); }
+.benefit-card {
   display: flex;
-  align-items: baseline;
-  gap: clamp(.8rem, 2vw, 1.5rem);
-  padding-block: 1.3rem .6rem;
-  border-top: 1px solid var(--color-border);
-}
-.benefit-icon,
-.local-places-benefit-card > span {
-  display: inline-flex;
-  flex: none;
-  align-self: flex-start;
   align-items: center;
-  justify-content: center;
-  width: 2.5rem;
-  height: 2.5rem;
-  border-radius: 50%;
-  color: var(--color-brand);
-  background: var(--color-brand-soft);
+  gap: clamp(.8rem, 1.4vw, 1.4rem);
+  padding-inline: clamp(1.2rem, 2.4vw, 2.75rem);
 }
-.local-places-benefit-card > span { color: var(--color-ivory); background: var(--color-brand); }
-.benefit-card h3,
-.local-places-benefit-card h3 {
-  font-size: clamp(1.4rem, 2vw, 1.65rem);
-  font-weight: 610;
-  color: var(--color-ink);
-  line-height: 1.2;
-  letter-spacing: -.012em;
+.benefit-card:first-child { padding-left: 0; }
+.benefit-card:last-child { padding-right: 0; }
+.benefit-card + .benefit-card { border-left: 1px solid var(--color-border); }
+.benefit-card img { width: clamp(4.5rem, 7vw, 6.8rem); height: auto; flex: none; }
+.benefit-card h3 {
+  font: 700 clamp(1.2rem, 1.65vw, 1.6rem)/1.2 var(--font-titles);
+  letter-spacing: -.025em;
 }
-.benefit-card p,
-.local-places-benefit-card p {
-  margin-block-start: .5rem;
+.benefit-card p, .local-places-benefit-card p {
+  margin-top: .5rem;
   color: var(--color-ink-muted);
-  font-size: clamp(1.0625rem, 1.35vw, 1.15rem);
+  font-size: clamp(.95rem, 1.12vw, 1.075rem);
   line-height: 1.55;
 }
-.local-places-section-shell > :first-child { align-self: center; }
+.why-story-shell, .local-places-section-shell, .print-layout {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 7%;
+  align-items: center;
+}
+.why-story-copy { font-size: clamp(1.125rem, 1.45vw, 1.375rem); line-height: 1.6; }
+.why-story-resolution { margin-top: 1rem; color: var(--color-olive); font: italic 400 1.25em/1.35 var(--font-titles); }
+.places-list { display: grid; gap: 1.25rem; margin-block: 2rem 1rem; }
+.local-places-benefit-card { display: flex; align-items: flex-start; gap: 1rem; }
+.local-places-benefit-card svg { color: var(--color-olive); flex: none; margin-top: .15rem; }
+.local-places-benefit-card h3 { font-weight: 700; font-size: 1.125rem; }
+.local-places-benefit-card p { margin-top: .2rem; }
+.places-picture img { width: 100%; aspect-ratio: 1; object-fit: cover; object-position: 70% center; border-radius: 48% 48% .9rem .9rem; }
 
+.print-actions { gap: .75rem 1.65rem; }
+.print-privacy { margin-top: 1.1rem; font-size: .9rem; color: var(--color-ink-muted); line-height: 1.55; }
+.print-preview { position: relative; aspect-ratio: 1.34; margin: 3% 2%; }
+.print-preview img { position: absolute; width: 49%; height: auto; }
+.print-preview img:not(:last-child) { box-shadow: 0 1px 2px #46341424, 0 12px 30px #634d2526; }
+.print-preview img:first-child { top: 0; left: 9%; transform: rotate(-10deg); }
+.print-preview img:nth-child(2) { right: 7%; bottom: 1%; transform: rotate(8deg); }
+.print-preview img:last-child { bottom: -12%; left: -2%; width: 47%; }
+
+@media (max-width: 1030px) {
+  .benefit-card { flex-direction: column; align-items: flex-start; }
+}
+@media (max-width: 899px) {
+  .why-story-shell, .local-places-section-shell, .print-layout { grid-template-columns: 1fr; gap: 2rem; }
+  .places-picture img { border-radius: .75rem; aspect-ratio: 1.41; }
+  .print-preview { width: min(94%, 28rem); margin: 2rem auto 1rem; }
+}
+@media (max-width: 680px) {
+  .principles .site-container { grid-template-columns: 1fr; padding-block: 1rem; }
+  .benefit-card { flex-direction: row; align-items: center; padding: 1.15rem 0; gap: 1rem; }
+  .benefit-card + .benefit-card { border: 0; border-top: 1px solid var(--color-border); }
+  .benefit-card p { margin-top: .33rem; }
+  .benefit-card img { width: clamp(4rem, 19vw, 6rem); }
+  .print-actions { gap: .35rem 1.35rem; }
+}
+
+#faq { background: var(--color-ivory); }
 #faq .site-container { align-items: start; }
 #faq .space-y-3 > :not([hidden]) ~ :not([hidden]) { margin-block: 0; }
 .faq-item { border-top: 1px solid var(--color-border); background: var(--color-ivory); }
 #faq .space-y-3 > :last-child .faq-item { border-bottom: 1px solid var(--color-border); }
-.faq-item-trigger { gap: 1rem; padding-inline: 0; color: var(--color-ink); font-weight: 600; }
+.faq-item-trigger { gap: 1rem; padding-inline: 0; color: var(--color-ink); font-weight: 700; font-size: clamp(1.1rem, 1.45vw, 1.35rem); }
 .faq-item-trigger:focus-visible { outline: 2px solid var(--color-brand); outline-offset: 2px; }
 .faq-item-trigger:disabled { cursor: default; }
 .faq-item-icon { color: var(--color-brand); background-color: var(--color-surface); }
@@ -113,7 +138,18 @@
 .faq-item-answer { padding-left: 0; max-width: 65ch; }
 
 
-.site-footer { background: var(--color-ink); color: var(--color-ivory); }
+.site-footer { position: relative; background: var(--color-ink); color: var(--color-ivory); }
+.site-footer::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  width: min(45%, 36rem);
+  height: 48%;
+  opacity: .09;
+  background: url("/branding/motyw-pol-krem.svg") right bottom / contain no-repeat;
+  pointer-events: none;
+}
 .site-footer-heading { color: var(--color-brand-soft); }
 .site-footer-description { max-width: 36ch; color: var(--color-ivory); }
 .site-footer nav { gap: .1rem; }

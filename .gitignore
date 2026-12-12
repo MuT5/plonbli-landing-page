@@ -34,3 +34,6 @@ output/playwright
 
 # Local environment variables — never commit
 .env*
+
+# Local source pack, not a deployable asset
+/OdSwoich-branding-*.zip

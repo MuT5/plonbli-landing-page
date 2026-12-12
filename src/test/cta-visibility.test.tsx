@@ -1,4 +1,4 @@
-import { render } from "@testing-library/react";
+import { render, screen, within } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 
 import App from "@/App";
@@ -6,6 +6,8 @@ import App from "@/App";
 describe("discovery CTA visibility", () => {
   it("makes the journey available immediately and never renders a subscription entry point", () => {
     const { container } = render(<App />);
+    const heading = screen.getByRole("heading", { level: 1, name: "Dobre jedzenie zbliża ludzi." });
+    expect(heading.querySelector("em")).toHaveTextContent("zbliża ludzi.");
     const cta = container.querySelector('[data-cta-id="hero-how-it-works"]');
     expect(cta).toBeVisible();
     expect(cta).toHaveAttribute("href", "#jak-to-dziala");
@@ -21,10 +23,19 @@ describe("discovery CTA visibility", () => {
   it("explains the prelaunch status to visitors and place owners without a signup or app link", () => {
     const { container } = render(<App />);
     const hero = container.querySelector(".atlas-intro");
-    expect(hero).toHaveTextContent("Zapowiedź atlasu");
-    expect(hero?.querySelector(".atlas-caption-link")).toHaveTextContent("Poznaj trzy kroki");
-    expect(hero?.querySelector(".atlas-caption-link")).toHaveAttribute("href", "#jak-to-dziala");
-    expect(container.querySelector("#dla-lokalnych-miejsc")).toHaveTextContent("Na razie nie przyjmujemy zgłoszeń");
+    expect(hero).toHaveTextContent("Tworzymy mapę lokalnych gospodarstw");
+    expect(hero?.querySelectorAll("a")).toHaveLength(1);
+    expect(hero?.querySelector("a")).toHaveAccessibleName("Zobacz, jak to działa");
+    expect(container.querySelector('[data-faq-answer="availability"]')).toHaveTextContent("Jeszcze nie.");
+    expect(container.querySelector('[data-faq-answer="who-can-join"]')).toHaveTextContent("Zgłoszenia nie są jeszcze otwarte");
     expect(container.querySelector('[data-faq-answer="who-can-join"]')).toHaveTextContent("Sposób dołączenia podamy na tej stronie");
+    expect(container.querySelector('a[href*="beta" i], a[href*="app.odswoich.pl" i], a[href*="plonbli" i]')).toBeNull();
+  });
+
+  it("offers both print formats directly in the materials section", () => {
+    const { container } = render(<App />);
+    const materials = within(container.querySelector<HTMLElement>("#materialy")!);
+    expect(materials.getByRole("link", { name: "Zrób tabliczkę" })).toHaveAttribute("href", "/na-targ/");
+    expect(materials.getByRole("link", { name: "Przygotuj ulotki" })).toHaveAttribute("href", "/na-targ/?format=ulotka");
   });
 });

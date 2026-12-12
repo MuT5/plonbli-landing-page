@@ -11,6 +11,7 @@ import {
 
 describe("site metadata contract", () => {
   it("uses one identity and URL source for metadata and visible links", () => {
+    expect(siteMetadata.name).toBe("Od\u202fSwoich.pl");
     expect(siteConfig.name).toBe(siteMetadata.name);
     expect(siteConfig.locale).toBe(siteMetadata.locale);
     expect(siteMetadata.canonicalUrl).toBe("https://odswoich.pl/");
@@ -24,19 +25,19 @@ describe("site metadata contract", () => {
   });
 
   it("describes the launch category in search metadata without changing the social headline", () => {
-    expect(siteMetadata.title).toBe("Od Swoich | Mapa lokalnych gospodarstw i produktów");
+    expect(siteMetadata.title).toBe(`${siteMetadata.name} | ${launchCategory.searchTitle}`);
     expect(siteMetadata.description).toBe(launchCategory.searchDescription);
-    expect(siteMetadata.description).toContain("powstająca mapa lokalnych gospodarstw");
-    expect(siteMetadata.openGraph.title).toBe("Od Swoich. Dobre rzeczy mają swój adres.");
+    expect(siteMetadata.openGraph.title).toBe("Od\u202fSwoich.pl | Dobre jedzenie zbliża ludzi.");
     expect(siteMetadata.twitter.title).toBe(siteMetadata.openGraph.title);
   });
 
-  it("publishes an absolute social image with the recommended dimensions", () => {
-    expect(siteMetadata.openGraph.image.url).toMatch(/^https:\/\//);
-    expect(siteMetadata.openGraph.image.url).toBe(`${siteMetadata.siteUrl}/landing/og-od-swoich.jpg`);
+  it("publishes separate Open Graph and X crops with accessible descriptions", () => {
+    expect(siteMetadata.openGraph.image.url).toBe(`${siteMetadata.siteUrl}/branding/og-odswoich-v5.jpg`);
+    expect(siteMetadata.twitter.image.url).toBe(`${siteMetadata.siteUrl}/branding/twitter-odswoich-v5.jpg`);
     expect(siteMetadata.openGraph.image.width).toBe(1200);
     expect(siteMetadata.openGraph.image.height).toBe(630);
-    expect(siteMetadata.openGraph.image.alt).toContain(launchCategory.hero.alt);
+    expect(siteMetadata.openGraph.image.alt).toContain("Dwie kobiety");
+    expect(siteMetadata.twitter.image.alt).toBe(siteMetadata.openGraph.image.alt);
     expect(siteMetadata.openGraph.description).toBe(launchCategory.searchDescription);
     expect(siteMetadata.twitter.card).toBe("summary_large_image");
   });
@@ -44,6 +45,7 @@ describe("site metadata contract", () => {
   it("derives robots and sitemap URLs from the canonical site metadata", () => {
     expect(createRobotsTxt()).toContain(`Sitemap: ${siteMetadata.siteUrl}/sitemap.xml`);
     expect(createSitemapXml()).toContain(`<loc>${siteMetadata.canonicalUrl}</loc>`);
+    expect(createSitemapXml()).toContain(`<loc>${siteMetadata.canonicalUrl}na-targ/</loc>`);
   });
 
   it("derives valid Organization and WebSite structured data", () => {
@@ -52,7 +54,8 @@ describe("site metadata contract", () => {
 
     expect(structuredData["@context"]).toBe("https://schema.org");
     expect(organization.url).toBe(siteMetadata.canonicalUrl);
-    expect(organization.logo).toBe(`${siteMetadata.siteUrl}/od-swoich-pin-192.webp`);
+    expect(organization.logo).toBe(`${siteMetadata.siteUrl}/branding/icon-512.png`);
+    expect(organization.slogan).toBe("Dobre jedzenie zbliża ludzi.");
     expect(organization).toHaveProperty("sameAs", ["https://x.com/odswoich"]);
     expect(website.url).toBe(siteMetadata.canonicalUrl);
     expect(website.inLanguage).toBe(siteMetadata.locale);

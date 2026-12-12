@@ -52,7 +52,7 @@ async function verifyPublishedFiles(distDir, relativeDir = "") {
   for (const item of items) {
     const relativePath = relativeDir ? relativeDir + "/" + item.name : item.name;
     if (item.isDirectory()) {
-      assert(["assets", "fonts", "landing"].includes(relativePath), "unexpected published directory: " + relativePath);
+      assert(["assets", "fonts", "branding", "na-targ"].includes(relativePath), "unexpected published directory: " + relativePath);
       await verifyPublishedFiles(distDir, relativePath);
       continue;
     }
@@ -61,6 +61,7 @@ async function verifyPublishedFiles(distDir, relativeDir = "") {
     if (/\.(?:js|css|html)$/i.test(relativePath)) {
       const source = await readFile(path.join(distDir, relativePath), "utf8");
       assert(!/plonbli/i.test(source), "legacy branding in " + relativePath);
+      assert(!/https?:\/\/(?:[\w.-]+\.vercel\.app|(?:app|beta|test)\.odswoich\.pl)\b/i.test(source), "non-public app URL in " + relativePath);
       if (relativePath.endsWith(".css")) {
         for (const [, reference] of source.matchAll(/url\(\s*["']?\/(?!\/)([^\s)"']+)/gi)) {
           assert(publishedFiles.has(reference) || generatedAssets.test(reference), "unapproved asset referenced in CSS: " + reference);
@@ -81,7 +82,10 @@ function sameOriginAsset(url, origin, label) {
 
 async function verifyReferencedAssets(distDir, markup) {
   const assetReferences = new Set();
-  for (const [, reference] of markup.matchAll(/\b(?:src|href)="\/([^"/][^"]*)"/gi)) assetReferences.add(reference);
+  for (const [, reference] of markup.matchAll(/\b(?:src|href)="\/([^"/][^"]*)"/gi)) {
+    const [pathname] = reference.split(/[?#]/);
+    assetReferences.add(pathname.endsWith("/") ? pathname + "index.html" : pathname);
+  }
   for (const [, candidates] of markup.matchAll(/\bsrcset="([^"]+)"/gi)) {
     for (const candidate of candidates.split(",")) {
       const [reference] = candidate.trim().split(/\s+/);
@@ -137,21 +141,21 @@ export async function verifyDist({ rootDir } = {}) {
   assert(/<script\b[^>]*type="module"[^>]*src="\/assets\/[^"]+\.js"/i.test(html), "hashed module script is missing");
   assert(/<link\s+[^>]*rel="stylesheet"[^>]*href="\/assets\/[^"]+\.css"/i.test(html), "hashed stylesheet is missing");
 
-  // A returning browser must use the same fingerprinted fonts in the preload and CSS,
-  // and a fingerprinted image for every portrait/landscape srcset option.
+  // The hero and all font variants use Vite content hashes; preloads reuse CSS URLs.
   const cssPath = html.match(/<link\b[^>]*rel="stylesheet"[^>]*href="(\/assets\/[^"]+\.css)"/i)[1];
   const css = await readFile(path.join(distDir, cssPath.slice(1)), "utf8");
-  for (const asset of publicAssets.filter((file) => file.endsWith(".woff2") || file.startsWith("landing/atlas-garden-morning-"))) {
+  for (const asset of publicAssets.filter((file) => file.endsWith(".woff2"))) {
     const { name, ext } = path.parse(asset);
     const pattern = new RegExp(`/assets/${escapeRegExp(name)}-[\\w-]{8}${escapeRegExp(ext)}(?=["')\\s,])`);
-    const isFont = ext === ".woff2";
-    const matchedUrl = pattern.exec(isFont ? css : html)?.[0];
-    assert(matchedUrl, `no fingerprinted reference to ${asset} in ${isFont ? "CSS" : "hero markup"}`);
-    if (isFont && name.endsWith("-latin")) {
+    const matchedUrl = pattern.exec(css)?.[0];
+    assert(matchedUrl, "no fingerprinted font reference to " + asset + " in CSS");
+    if (name === "noto-sans-regular" || name === "noto-serif-bold") {
       assert(html.includes(`as="font" type="font/woff2" href="${matchedUrl}"`), `preload must reuse CSS URL for ${asset}`);
     }
   }
 
+  assert(/\/assets\/ogrod-\d+-[\w-]{8,}\.avif\b/.test(html), "missing fingerprinted AVIF cover");
+  assert(/\/assets\/ogrod-\d+-[\w-]{8,}\.webp\b/.test(html), "missing fingerprinted WebP cover");
   assert(!html.includes("__SITE_LOCALE__"), "locale placeholder was not replaced");
   assert(!html.includes("<!-- site-metadata -->"), "metadata placeholder was not replaced");
   assert(!html.includes("fonts.googleapis.com"), "build still depends on Google Fonts");
@@ -180,18 +184,32 @@ export async function verifyDist({ rootDir } = {}) {
   const siteUrl = new URL(canonical);
   assert(siteUrl.protocol === "https:" && canonical === siteUrl.origin + "/", "canonical URL must be the root HTTPS page");
   assert(openGraphUrl === canonical, "canonical and og:url differ");
-  await assertAsset(distDir, sameOriginAsset(openGraphImage, siteUrl.origin, "og:image"));
-  assert(openGraphImage === twitterImage, "Open Graph and Twitter images differ");
+  const ogPath = sameOriginAsset(openGraphImage, siteUrl.origin, "og:image");
+  const twitterPath = sameOriginAsset(twitterImage, siteUrl.origin, "twitter:image");
+  assert(ogPath === "branding/og-odswoich-v5.jpg" && twitterPath === "branding/twitter-odswoich-v5.jpg", "unexpected social card variants");
   assert(readMetaContent(html, "property", "og:image:width") === "1200", "OG image width is not 1200");
   assert(readMetaContent(html, "property", "og:image:height") === "630", "OG image height is not 630");
 
-  const [robots, sitemap] = await Promise.all([
+  const [robots, sitemap, printPage, manifestSource] = await Promise.all([
     readFile(path.join(distDir, "robots.txt"), "utf8"),
     readFile(path.join(distDir, "sitemap.xml"), "utf8"),
+    readFile(path.join(distDir, "na-targ/index.html"), "utf8"),
+    readFile(path.join(distDir, "site.webmanifest"), "utf8"),
   ]);
   const siteOrigin = siteUrl.origin;
   assert(robots.includes(`Sitemap: ${siteOrigin}/sitemap.xml`), "robots sitemap URL differs from canonical");
   assert(sitemap.includes(`<loc>${canonical}</loc>`), "sitemap URL differs from canonical");
+
+  assert(readCanonical(printPage) === canonical + "na-targ/", "print editor canonical URL is incorrect");
+  assert(sitemap.includes("<loc>" + readCanonical(printPage) + "</loc>"), "print editor missing from sitemap");
+  await verifyReferencedAssets(distDir, printPage);
+  const manifest = JSON.parse(manifestSource);
+  assert(html.includes('rel="manifest" href="/site.webmanifest"'), "missing site manifest link");
+  assert(manifest.name === readMetaContent(html, "property", "og:site_name"), "manifest and site branding differ");
+  assert(manifest.theme_color === readMetaContent(html, "name", "theme-color"), "manifest and page theme colors differ");
+  for (const icon of manifest.icons) {
+    assert(publicAssets.includes(icon.src.slice(1)), "unexpected manifest icon: " + icon.src);
+  }
 
   const jsonLdMatches = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/gi)];
   assert(jsonLdMatches.length === 1, "expected exactly one JSON-LD block");
@@ -235,10 +253,11 @@ export async function verifyDist({ rootDir } = {}) {
   await verifyReferencedAssets(distDir, notFound);
 
   const expectedRasterDimensions = [
-    ["favicon-48.png", 48, 48, readPngDimensions],
-    ["favicon-96.png", 96, 96, readPngDimensions],
-    ["apple-touch-icon.png", 180, 180, readPngDimensions],
-    ["landing/og-od-swoich.jpg", 1200, 630, readJpegDimensions],
+    ["branding/favicon-48.png", 48, 48, readPngDimensions],
+    ["branding/apple-touch-icon-180.png", 180, 180, readPngDimensions],
+    ["branding/icon-512.png", 512, 512, readPngDimensions],
+    [ogPath, 1200, 630, readJpegDimensions],
+    [twitterPath, 1200, 600, readJpegDimensions],
   ];
 
   for (const [relativePath, expectedWidth, expectedHeight, readDimensions] of expectedRasterDimensions) {

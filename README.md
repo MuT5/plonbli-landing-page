@@ -1,10 +1,11 @@
-# Od Swoich | strona przed premierą
+# Od Swoich.pl | strona przed premierą
 
-Od Swoich pomaga odkrywać miejsca w okolicy i kontaktować się bezpośrednio. Na początek opowiadamy o lokalnym jedzeniu. Strona ma charakter informacyjny i nie zbiera adresów e-mail.
+Dobre jedzenie zbliża ludzi. Tworzymy mapę lokalnych gospodarstw. Strona ma charakter informacyjny i nie zbiera adresów e-mail.
 
 ## Najważniejsze elementy
 
-- współczesny atlas z akwarelami polskiego gospodarstwa, pinezką i historią synchronizowaną z przewijaniem;
+- identyfikacja v5.2, ilustracje ogrodu, sadu i pasieki oraz historia od mapy do spotkania;
+- `/na-targ/`: narzędzie do przygotowania tabliczek, ulotek A6, cenników i cenówek;
 - responsywne obrazy AVIF/WebP i lokalnie hostowane fonty;
 - dostępna nawigacja i obsługa `prefers-reduced-motion`;
 - jedno źródło metadanych SEO, Open Graph, danych strukturalnych i ikon;
@@ -26,7 +27,7 @@ npm run dev
 
 ## Dane odwiedzających
 
-Strona nie ma formularza, systemu analityki ani zewnętrznej bazy danych. Do uruchomienia podglądu i zbudowania strony nie są potrzebne klucze ani plik `.env`.
+Na stronie nie ma zapisów, systemu analityki ani zewnętrznej bazy danych. Edytor materiałów do druku działa lokalnie w przeglądarce. Dane można zapisać w pliku JSON i później wczytać. Do uruchomienia podglądu i zbudowania strony nie są potrzebne klucze ani plik `.env`.
 
 ## Build i prerender
 
@@ -37,7 +38,7 @@ npm run build
 npm run verify:dist
 ```
 
-`verify:dist` sprawdza między innymi metadane, canonical, Open Graph, JSON-LD, H1, FAQ oraz brak pól zapisu i odnośników do dawnego formularza.
+`verify:dist` sprawdza między innymi metadane, canonical, Open Graph, JSON-LD, H1, FAQ, zasoby generatora oraz brak pól zapisu i odnośników do dawnego formularza.
 
 ## Kontrola jakości
 

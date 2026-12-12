@@ -18,6 +18,8 @@ describe("prerender hydration", () => {
     expect(serverHeading).not.toBeNull();
     expect(container.querySelector(signupSelector)).toBeNull();
     expect(container.querySelector('[data-cta-id="hero-how-it-works"]')).toHaveAttribute("href", "#jak-to-dziala");
+    expect(container.querySelector('#materialy a[href="/na-targ/"]')).not.toBeNull();
+    expect(container.querySelector('#materialy a[href="/na-targ/?format=ulotka"]')).not.toBeNull();
     expect(serverFaq).toHaveAttribute("data-open", "true");
     expect(serverFaqAnswer).toHaveAttribute("aria-hidden", "false");
 

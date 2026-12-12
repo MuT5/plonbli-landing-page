@@ -4,25 +4,29 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="robots" content="noindex">
-    <meta name="theme-color" content="#f5f6f2">
-    <link rel="icon" href="/favicon.ico">
-    <title>Nie znaleziono strony | Od Swoich</title>
+    <meta name="theme-color" content="#223A28">
+    <link rel="icon" href="/branding/favicon.ico">
+    <link rel="icon" href="/branding/favicon.svg" type="image/svg+xml">
+    <title>Nie znaleziono strony | Od Swoich.pl</title>
     <style>
-      :root { color-scheme: light; font-family: system-ui, sans-serif; color: #20382e; background: #f5f6f2; }
-      body { margin: 0; }
-      main { max-inline-size: 38rem; margin-inline: auto; padding: clamp(3rem, 10vw, 8rem) 1.5rem; }
-      .brand { display: flex; gap: .75rem; align-items: center; font-weight: 700; }
-      h1 { margin: 1.5rem 0 .75rem; font: 700 clamp(2rem, 6vw, 3.5rem)/1.1 Georgia, serif; }
-      p { margin: 0 0 1.5rem; font-size: 1.125rem; line-height: 1.6; }
-      a { display: inline-block; padding: .75rem 1rem; border-radius: .5rem; background: #20382e; color: #fff; font-weight: 650; }
-      a:focus-visible { outline: 3px solid #20382e; outline-offset: 4px; }
+      @font-face { font-family: "Noto Serif"; font-weight: 700; src: url("/fonts/noto-serif-bold.woff2"); font-display: swap; }
+      @font-face { font-family: "Noto Sans"; src: url("/fonts/noto-sans-regular.woff2"); font-display: swap; }
+      :root { color-scheme: light; font-family: "Noto Sans", sans-serif; color: #223a28; background: #fff8e7; }
+      body { margin: 0; min-height: 100vh; display: grid; place-items: center; }
+      main { max-inline-size: 38rem; padding: 3rem 1.5rem; text-align: center; }
+      img { max-width: 100%; height: auto; }
+      h1 { margin: 2rem 0 1rem; font: 700 clamp(2rem, 6vw, 3.5rem)/1.1 "Noto Serif", Georgia, serif; text-wrap: balance; }
+      p { margin: 0 0 1.75rem; font-size: 1.125rem; line-height: 1.6; }
+      a { display: inline-block; padding: .875rem 1.5rem; border-radius: .75rem; background: #223a28; color: #fff; text-decoration: none; }
+      a:hover { background: #4d6732; }
+      a:focus-visible { outline: 3px solid #223a28; outline-offset: 4px; }
     </style>
   </head>
   <body>
     <main>
-      <div class="brand"><img src="/od-swoich-pin-96.webp" alt="" width="32" height="32">Od Swoich</div>
+      <img src="/branding/odswoich-logo-poziome-color.svg" alt="Od Swoich.pl" width="220" height="55">
       <h1>Nie znaleziono strony</h1>
-      <p>Sprawdź adres lub wróć na stronę główną Od Swoich.</p>
+      <p>Sprawdź adres lub wróć na stronę główną Od Swoich.pl.</p>
       <a href="/">Wróć na stronę główną</a>
     </main>
   </body>

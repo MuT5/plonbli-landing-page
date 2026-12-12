@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type MouseEventHandler } from "react";
-import { Menu, X } from "lucide-react";
+import { Menu, Printer, X } from "lucide-react";
 
 import { landingContent } from "@/content/landing.pl";
 import { siteConfig } from "@/config/site";
@@ -89,22 +89,13 @@ export default function SiteHeader() {
       >
         <div className="site-container flex min-h-[4.5rem] items-center justify-between gap-4 py-3">
           <a href={siteConfig.links.home} aria-label={`Strona główna serwisu ${siteConfig.name}`} className="flex shrink-0 items-center gap-2 sm:gap-3" onClick={open ? followMobileLink : undefined}>
-            <img
-              src={`${import.meta.env.BASE_URL}od-swoich-pin-96.webp`}
-              srcSet={`${import.meta.env.BASE_URL}od-swoich-pin-96.webp 96w, ${import.meta.env.BASE_URL}od-swoich-pin-192.webp 192w`}
-              sizes="44px"
-              width="48"
-              height="48"
-              alt=""
-              decoding="async"
-              className="size-11 object-contain"
-            />
-            <span className="whitespace-nowrap font-display text-[1.6rem] font-semibold leading-none tracking-[-0.02em] text-[var(--color-brand)] sm:text-[1.85rem]">{siteConfig.name}</span>
+            <img className="brand-logo" src="/branding/odswoich-logo-poziome-color.svg" width="220" height="55" alt={siteConfig.name} />
           </a>
 
-          <nav aria-label={landingContent.navigation.ariaLabel} className="hidden items-center gap-7 lg:flex">
+          <nav aria-label={landingContent.navigation.ariaLabel} className="hidden items-center desktop-nav lg:flex">
             {landingContent.navigation.items.map((item) => (
-              <a key={item.target} className="nav-link" href={siteConfig.links[item.target]}>
+              <a key={item.target} className={item.target === "materials" ? "nav-print" : "nav-link"} href={siteConfig.links[item.target]}>
+                {item.target === "materials" && <Printer size={18} aria-hidden="true" />}
                 {item.label}
               </a>
             ))}

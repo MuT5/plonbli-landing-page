@@ -1,12 +1,13 @@
-// A new atlas edition supplies its reviewed asset set here, without changing the hero layout.
-// Import exact variants rather than a directory-wide glob: draft illustrations stay private.
-const heroImages = import.meta.glob<string>(
-  "/public/landing/atlas-garden-morning-{768,1280,1536,portrait-640,portrait-960}.{avif,webp}",
-  { eager: true, query: "?url", import: "default" },
-);
+const artwork = import.meta.glob<string>("/src/assets/story/*.{avif,webp}", {
+  query: "?url", eager: true, import: "default",
+});
 
-export function heroImageUrl(stem: string, width: number, ext: string) {
-  const url = heroImages[`/public/${stem}-${width}.${ext}`];
-  if (!url) throw new Error(`Missing hero image: ${stem}-${width}.${ext}`);
+export function storyUrl(file: string) {
+  const url = artwork["/src/assets/story/" + file];
+  if (!url) throw new Error("Missing story illustration: " + file);
   return url;
+}
+
+export function imageSet(stem: string, widths: number[], format: "webp" | "avif") {
+  return widths.map((w) => storyUrl(stem + "-" + w + "." + format) + " " + w + "w").join(", ");
 }

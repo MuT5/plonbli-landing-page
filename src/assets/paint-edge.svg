@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="640" viewBox="0 0 800 640" preserveAspectRatio="none">
+  <defs>
+    <linearGradient id="wash" gradientUnits="userSpaceOnUse" x1="20" x2="165" y1="0" y2="0">
+      <stop stop-color="#fff" stop-opacity="0"/>
+      <stop offset=".34" stop-color="#fff" stop-opacity=".18"/>
+      <stop offset=".76" stop-color="#fff" stop-opacity=".95"/>
+      <stop offset="1" stop-color="#fff"/>
+    </linearGradient>
+    <filter id="bleed" x="-35%" y="-15%" width="170%" height="130%">
+      <feTurbulence type="fractalNoise" baseFrequency=".022 .018" numOctaves="5" seed="12"/>
+      <feDisplacementMap in="SourceGraphic" scale="115" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+  </defs>
+  <rect x="202" width="600" height="640" fill="white"/>
+  <rect x="0" y="-75" width="265" height="790" filter="url(#bleed)" fill="url(#wash)"/>
+</svg>
