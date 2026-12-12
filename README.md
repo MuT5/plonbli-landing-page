@@ -29,6 +29,8 @@ npm run dev
 
 Na stronie nie ma zapisów, systemu analityki ani zewnętrznej bazy danych. Edytor materiałów do druku działa lokalnie w przeglądarce. Dane można zapisać w pliku JSON i później wczytać. Do uruchomienia podglądu i zbudowania strony nie są potrzebne klucze ani plik `.env`.
 
+Strona i edytor domyślnie używają motywu systemowego. Ręczny wybór jasnego lub ciemnego motywu jest zapisywany wyłącznie w przeglądarce (`localStorage`, klucz `odswoich.theme`). Jeśli przeglądarka blokuje zapis, wybór działa do opuszczenia strony. Motyw nie zmienia kolorów arkusza ani plików PDF i PNG.
+
 ## Build i prerender
 
 `npm run build` buduje klienta, renderuje aplikację przez `react-dom/server`, wstrzykuje pełny HTML do `dist/index.html` i automatycznie sprawdza wynik. Tymczasowy bundle SSR jest usuwany po zakończeniu.

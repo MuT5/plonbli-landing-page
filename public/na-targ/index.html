@@ -12,6 +12,8 @@
 <meta name="twitter:image" content="https://odswoich.pl/branding/twitter-odswoich-v5.jpg">
 <link rel="icon" href="/branding/favicon.svg" type="image/svg+xml">
 <meta name="theme-color" content="#fff8e7">
+<meta name="color-scheme" content="light dark">
+<script src="/theme.js"></script>
 <style>
 @font-face{font-family:OS;font-display:swap;src:url('/fonts/noto-sans-regular.woff2')}@font-face{font-family:OS;font-display:swap;src:url('/fonts/noto-sans-bold.woff2');font-weight:700}@font-face{font-family:NS;font-display:swap;src:url('/fonts/noto-serif-bold.woff2');font-weight:700}
 :root{--ink:#223a28;--olive:#4d6732;--cream:#fff8e7;--faint:#f5f6ef;--green:#edf3df;--line:#d6dccb;--muted:#55654f;--sun:#e8a900;color:var(--ink);font:15px/1.48 OS,Arial,sans-serif}
@@ -55,8 +57,61 @@ button:hover:not(:disabled){filter:brightness(.97)}
 @media(max-width:860px){.right{width:100%;max-width:588px;justify-content:space-between}nav img{width:175px}.tools{justify-content:space-between;max-width:588px}.tools button{padding-inline:7px}.price input{font-size:16px!important}.tools svg{display:none}.tabs button{font-size:15px}}
 @media(max-width:360px){.tools button{padding-inline:3px;font-size:12px}.tools{gap:4px}nav img{width:150px}.right{gap:6px}.back{font-size:12px!important}.foot{flex-wrap:wrap;gap:4px}.controls button{padding-inline:4px}}
 @media print{.back{display:none}}
+
+:root{color-scheme:light}
+nav .brand{min-width:0;margin-left:-7px}
+nav img{margin:0;max-width:100%}
+nav .back{flex:none}
+nav [data-theme-toggle]{
+  flex:none;width:44px;height:44px;border-radius:50%;padding:0;
+  background:transparent;color:var(--olive);border-color:var(--line)
+}
+nav [data-theme-toggle]:hover{background:var(--green)}
+nav [data-theme-toggle] svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
+:root:not([data-theme]) [data-theme-toggle],nav .on-dark{display:none}
+@media(max-width:980px){.tools svg{display:none}}
+@media(max-width:860px){.right{gap:10px}.right .back{margin-left:auto}}
+
+/* The editor follows the site theme; the paper and its artwork stay in print colours. */
+.sheet{color-scheme:light;color:#223a28}
+@media screen{
+  :root[data-theme="dark"]{
+    color-scheme:dark;--ink:#fff7e2;--olive:#bbd993;--muted:#ccdacb;--sun:#f4c559;
+    --base:#14241e;--panel:#1c3028;--green:#324b37;--faint:#2a4337;--line:#455e50;
+    --control-line:#809884;--cream:#372f1c
+  }
+  [data-theme="dark"] body{background:var(--base)}
+  [data-theme="dark"] :is(header,.mobile,.box,.tabs,.switch){background:var(--panel)}
+  [data-theme="dark"] nav .on-dark{display:block}
+  [data-theme="dark"] nav .on-light{display:none}
+  [data-theme="dark"] :is(button,input:not([type=checkbox]),textarea,select){border-color:var(--control-line)}
+  [data-theme="dark"] :is(input:not([type=checkbox]),textarea,select){background:var(--base)}
+  [data-theme="dark"] :is(input,textarea)::placeholder{color:#acbdaf;opacity:1}
+  [data-theme="dark"] input[type=checkbox]{accent-color:var(--olive)}
+  [data-theme="dark"] button{background:transparent}
+  [data-theme="dark"] button:hover{background:var(--green)}
+  [data-theme="dark"] :is(button.primary,button[aria-pressed=true]:not([data-theme-toggle]),#feedback:not(:empty)){
+    background:var(--olive);color:var(--base);border-color:var(--olive)
+  }
+  [data-theme="dark"] :is(button.primary,button[aria-pressed=true]:not([data-theme-toggle])):hover{background:#d2e9b5}
+  [data-theme="dark"] #sample{border-color:var(--control-line)}
+  [data-theme="dark"] #sample:hover{background:#425e42}
+  [data-theme="dark"] .example-banner{border-color:#977935}
+  [data-theme="dark"] .danger{background:#492a21;color:#ffdbcc;border-color:#ff9878}
+  [data-theme="dark"] :focus-visible{outline-color:var(--sun)}
+}
 </style></head>
-<body><header><nav><div class="right"><a href="/" aria-label="Od Swoich.pl, strona główna"><img alt="Od Swoich.pl" src="/branding/odswoich-logo-poziome-color.svg"></a><a class="back" href="/">← Wróć na stronę</a></div>
+<body><header><nav><div class="right">
+<a class="brand" href="/" aria-label="Od Swoich.pl, strona główna">
+  <img class="on-light" alt="Od Swoich.pl" src="/branding/odswoich-logo-poziome-color.svg">
+  <img class="on-dark" alt="Od Swoich.pl" src="/branding/odswoich-logo-poziome-on-dark.svg">
+</a>
+<a class="back" href="/">← Wróć na stronę</a>
+<button type="button" data-theme-toggle aria-label="Tryb ciemny" aria-pressed="false" title="Tryb ciemny">
+  <svg class="on-light" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.9 13A9 9 0 0 1 11 3a9 9 0 1 0 9.9 10Z"/></svg>
+  <svg class="on-dark" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41m0-14.14-1.41 1.41M6.34 17.66l-1.41 1.41"/></svg>
+</button>
+</div>
 <div class="tools"><button id="clear">Wyczyść</button><button id="load"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 19V5h7l3 3h8v11ZM8 14l4-4 4 4m-4-4v7"/></svg>Wczytaj projekt</button><input id="file" type="file" accept=".json,application/json" hidden><button id="save"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h13l3 3v13H4ZM8 4v6h8V4M8 20v-6h8v6"/></svg>Zapisz projekt</button></div>
 </nav></header>
 <main><section class="panel"><h1>Materiały na targ</h1>

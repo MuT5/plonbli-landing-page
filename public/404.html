@@ -5,6 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="robots" content="noindex">
     <meta name="theme-color" content="#223A28">
+    <meta name="color-scheme" content="light dark">
+    <script src="/theme.js"></script>
     <link rel="icon" href="/branding/favicon.ico">
     <link rel="icon" href="/branding/favicon.svg" type="image/svg+xml">
     <title>Nie znaleziono strony | Od Swoich.pl</title>
@@ -20,6 +22,11 @@
       a { display: inline-block; padding: .875rem 1.5rem; border-radius: .75rem; background: #223a28; color: #fff; text-decoration: none; }
       a:hover { background: #4d6732; }
       a:focus-visible { outline: 3px solid #223a28; outline-offset: 4px; }
+      :root[data-theme="dark"] { color: #fff7e2; background: #14241e; }
+      [data-theme="dark"] img { content: url("/branding/odswoich-logo-poziome-on-dark.svg"); }
+      [data-theme="dark"] a { color: #14241e; background: #c5e1a0; }
+      [data-theme="dark"] a:hover { background: #def1be; }
+      [data-theme="dark"] a:focus-visible { outline-color: #f4c559; }
     </style>
   </head>
   <body>

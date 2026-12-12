@@ -1,6 +1,7 @@
 // Only reviewed files from public/ are published. Local art experiments stay local.
 export const publicAssets = Object.freeze([
   "404.html",
+  "theme.js",
   "site.webmanifest",
   "branding/apple-touch-icon-180.png",
   "branding/favicon.ico",

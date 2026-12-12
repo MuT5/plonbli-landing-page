@@ -1,3 +1,32 @@
+.header-row { gap: clamp(.375rem, 2vw, 1.75rem); }
+.brand-logo-dark, .theme-sun { display: none; }
+:root[data-theme="dark"] .brand-logo:not(.brand-logo-dark),
+:root[data-theme="dark"] .theme-moon { display: none; }
+:root[data-theme="dark"] :is(.brand-logo-dark, .theme-sun) { display: block; }
+.theme-slot { flex: 0 0 2.75rem; }
+:root:not([data-theme]) .theme-slot { display: none; }
+.header-control {
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 2.75rem;
+  height: 2.75rem;
+  border: 1px solid var(--color-border);
+  border-radius: 50%;
+  background: var(--color-ivory);
+  color: var(--color-olive);
+  cursor: pointer;
+}
+.header-control:hover { background: var(--color-brand-soft); }
+.theme-toggle { vertical-align: middle; }
+.theme-toggle svg { width: 1.25rem; height: 1.25rem; stroke-width: 1.8; }
+.theme-sun { color: var(--color-sun); }
+@media (prefers-reduced-motion: no-preference) {
+  .header-control { transition: background-color 180ms; }
+  .theme-toggle svg { transition: transform 230ms ease-out; }
+  .theme-toggle:hover svg { transform: rotate(15deg); }
+}
+
 .site-header .mobile-navigation { inset-inline: 0; }
 
 /* With no script, keep the native disclosure in the page flow for fragment links. */

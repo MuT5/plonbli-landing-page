@@ -3,7 +3,7 @@
 .ambient-story-sequence {
   display: grid;
   isolation: isolate;
-  background: var(--color-brand);
+  background: var(--footer-paper);
 }
 
 .ambient-story-stage,
@@ -231,7 +231,7 @@
 .faq-item-answer { max-width: 59ch; font-size: var(--body-size); line-height: 1.65; text-wrap: pretty; }
 
 
-.site-footer { position: relative; background: var(--color-ink); color: var(--color-ivory); }
+.site-footer { position: relative; background: var(--footer-paper); color: var(--footer-text); }
 .site-footer::after {
   content: "";
   position: absolute;
@@ -243,10 +243,10 @@
   background: url("/branding/motyw-pol-krem.svg") right bottom / contain no-repeat;
   pointer-events: none;
 }
-.site-footer-heading { color: var(--color-brand-soft); letter-spacing: var(--label-tracking); }
-.site-footer-description { max-width: 36ch; color: var(--color-ivory); }
+.site-footer-heading { color: var(--footer-muted); letter-spacing: var(--label-tracking); }
+.site-footer-description { max-width: 36ch; }
 .site-footer nav { gap: .1rem; }
-.footer-link { display: flex; align-items: center; min-height: 2.75rem; width: fit-content; color: var(--color-ivory); }
+.footer-link { display: flex; align-items: center; min-height: 2.75rem; width: fit-content; color: var(--footer-text); }
 .footer-link:hover { text-decoration: underline; text-underline-offset: .22em; }
 .site-footer-social {
   display: inline-flex;
@@ -256,11 +256,11 @@
   padding: .55rem .95rem;
   border: 1px solid #899890;
   border-radius: .45rem;
-  color: var(--color-ivory);
+  color: var(--footer-text);
 }
-.site-footer-social:hover { background: var(--color-ivory); color: var(--color-ink); }
+.site-footer-social:hover { background: var(--footer-text); color: var(--footer-paper); }
 .site-footer a:focus-visible { outline: 2px solid var(--color-sun); outline-offset: 3px; }
-.site-footer-bottom { border-color: #687670; color: var(--color-brand-soft); }
+.site-footer-bottom { border-color: #687670; color: var(--footer-muted); }
 
 @media (prefers-reduced-motion: reduce) {
   .faq-item-panel { --faq-time: 180ms; }
