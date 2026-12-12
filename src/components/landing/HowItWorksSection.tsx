@@ -56,7 +56,10 @@ export default function HowItWorksSection() {
     const draw = () => {
       frame = 0;
       if (!stage.clientHeight) return;
-      const result = atlasScrollState(copies.map((el) => el.getBoundingClientRect()), window.innerHeight, mobile.matches);
+      const bounds = copies.map((el) => el.getBoundingClientRect());
+      const result = mobile.matches
+        ? atlasScrollState(bounds, stage.getBoundingClientRect().bottom, "outgoing")
+        : atlasScrollState(bounds, window.innerHeight * 0.65, "incoming");
       layers.forEach((el, i) => { el.style.opacity = String(result.photos[i]); });
       stage.style.setProperty("--illustration-drift", (result.progress * 2.4 - 1.2) + "%");
       stage.style.setProperty("--atlas-route-remaining", String(0.92 * (1 - result.progress)));

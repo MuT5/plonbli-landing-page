@@ -4,10 +4,13 @@ import AxeBuilder from "@axe-core/playwright";
 async function positionCard(page: Page, step: number, fraction: number, desktop = false) {
   return page.locator(`[data-story-card="${step}"]`).evaluate((card, settings) => {
     const rect = card.getBoundingClientRect();
-    const line = window.innerHeight * (settings.desktop ? 0.65 : 1);
+    const stage = document.querySelector(".atlas-story-stage")!;
+    const line = settings.desktop
+      ? window.innerHeight * 0.65
+      : parseFloat(getComputedStyle(stage).top) + stage.getBoundingClientRect().height;
     document.documentElement.style.scrollBehavior = "auto";
     window.scrollTo({ top: window.scrollY + rect.top - line + rect.height * settings.fraction, behavior: "instant" });
-    return Math.abs(card.getBoundingClientRect().bottom - line);
+    return Math.abs(card.getBoundingClientRect().top + rect.height * settings.fraction - line);
   }, { fraction, desktop });
 }
 
@@ -101,10 +104,10 @@ test("keeps the responsive garden illustration in view in portrait and landscape
   }
 });
 
-test("keeps the route inside the photo and spaces mobile cards by the photo height", async ({ page }) => {
+test("keeps the route inside the photo and mobile caption gaps between 80 and 100 pixels", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "no-preference" });
-  for (const width of [320, 390, 430]) {
-    await page.setViewportSize({ width, height: 844 });
+  for (const [width, height] of [[320, 568], [390, 844], [430, 932]]) {
+    await page.setViewportSize({ width, height });
     await page.goto("/");
     await expect(page.locator('[data-client-ready="true"]')).toBeAttached();
     await positionCard(page, 1, 1);
@@ -118,8 +121,10 @@ test("keeps the route inside the photo and spaces mobile cards by the photo heig
     expect(route.y + route.height).toBeLessThanOrEqual(rect.y + rect.height);
     const cards = await page.locator("[data-story-card]").evaluateAll(nodes =>
       nodes.map(node => ({ top: node.getBoundingClientRect().top, bottom: node.getBoundingClientRect().bottom })));
-    expect(Math.abs(cards[1].top - cards[0].bottom - rect.height)).toBeLessThanOrEqual(1);
-    expect(Math.abs(cards[2].top - cards[1].bottom - rect.height)).toBeLessThanOrEqual(1);
+    for (const gap of [cards[1].top - cards[0].bottom, cards[2].top - cards[1].bottom]) {
+      expect(gap).toBeGreaterThanOrEqual(80);
+      expect(gap).toBeLessThanOrEqual(100);
+    }
     await expect(page.locator("[data-story-step]").nth(1)).toHaveCSS("border-top-width", "0px");
     const overflowing = await page.evaluate(() => document.documentElement.scrollWidth > document.documentElement.clientWidth);
     expect(overflowing).toBe(false);
@@ -194,23 +199,24 @@ test("releases the final mobile photo with its caption and no trailing photo-siz
   }
 });
 
-test("syncs mobile photos to the entering card all the way forward and back", async ({ page }) => {
+test("changes mobile photos only as the outgoing caption passes beneath the image", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "no-preference" });
-  await page.setViewportSize({ width: 390, height: 844 });
+  await page.setViewportSize({ width: 430, height: 932 });
   await page.goto("/");
   await expect(page.locator('[data-client-ready="true"]')).toBeAttached();
-  await positionCard(page, 2, 0);
+  await page.evaluate(() => document.fonts.ready);
+  await positionCard(page, 1, 0);
+  await expect(page.locator('[data-story-card="2"]')).toBeInViewport({ ratio: 1 });
   await expect.poll(() => sceneOpacity(page, "discovery")).toBeGreaterThan(0.98);
-  await positionCard(page, 2, 0.5);
-  for (const id of ["discovery", "offer"]) {
-    await expect.poll(async () => Math.abs(await sceneOpacity(page, id) - 0.5)).toBeLessThan(0.02);
+  const scenes = ["discovery", "offer", "contact"];
+  for (const [step, end] of [[1, 1], [2, 1], [2, 0], [1, 0]]) {
+    await positionCard(page, step, 0.5);
+    for (const id of scenes.slice(step - 1, step + 1)) {
+      await expect.poll(async () => Math.abs(await sceneOpacity(page, id) - 0.5)).toBeLessThan(0.02);
+    }
+    expect(await positionCard(page, step, end)).toBeLessThanOrEqual(1);
+    await expect.poll(() => sceneOpacity(page, scenes[step - 1 + end])).toBeGreaterThan(0.98);
   }
-  expect(await positionCard(page, 2, 1)).toBeLessThanOrEqual(1);
-  await expect.poll(() => sceneOpacity(page, "offer")).toBeGreaterThan(0.98);
-  expect(await positionCard(page, 3, 1)).toBeLessThanOrEqual(1);
-  await expect.poll(() => sceneOpacity(page, "contact")).toBeGreaterThan(0.98);
-  await positionCard(page, 2, 0);
-  await expect.poll(() => sceneOpacity(page, "discovery")).toBeGreaterThan(0.98);
 });
 
 test("reveals the route along with the desktop story", async ({ page }) => {

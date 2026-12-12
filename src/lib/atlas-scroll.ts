@@ -5,18 +5,17 @@ interface CardBounds {
 
 const unit = (value: number) => Math.max(0, Math.min(1, value));
 
-/** A card drives its own image. On mobile the transition ends when the card's
- * bottom meets the viewport bottom, regardless of wrapping, zoom or direction. */
+/** Mobile can show multiple captions at once, so blend only as the outgoing
+ * caption passes under the photo. Desktop follows the incoming caption. */
 export function atlasScrollState(
   cards: CardBounds[],
-  viewportHeight: number,
-  mobile: boolean,
+  line: number,
+  trigger: "outgoing" | "incoming",
 ) {
-  const entryLine = mobile ? viewportHeight : viewportHeight * 0.65;
-  const entered = cards.map(({ top, height }) => unit((entryLine - top) / Math.max(1, height)));
-  const progress = cards.length > 1 ? entered.slice(1).reduce((a, b) => a + b, 0) / (cards.length - 1) : 0;
+  const drivers = trigger === "outgoing" ? cards.slice(0, -1) : cards.slice(1);
+  const transitions = drivers.map(({ top, height }) => unit((line - top) / Math.max(1, height)));
   return {
-    progress,
-    photos: cards.map((_, i) => (i ? entered[i] : 1) - (entered[i + 1] ?? 0)),
+    progress: transitions.length ? transitions.reduce((a, b) => a + b, 0) / transitions.length : 0,
+    photos: cards.map((_, i) => (transitions[i - 1] ?? 1) - (transitions[i] ?? 0)),
   };
 }

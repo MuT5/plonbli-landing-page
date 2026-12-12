@@ -51,20 +51,40 @@ describe("atlas storyboard", () => {
     expect(container.querySelector('[data-static-scene="discovery"] img')).toHaveAttribute("alt", expect.stringContaining("na telefonie"));
   });
 
-  it("maps card entry in either direction to a full-strength image as its bottom arrives", () => {
+  it("keeps the first photo until its caption slides behind it, even with two visible steps", () => {
+    const state = (top: number) => atlasScrollState([
+      { top, height: 200 }, { top: top + 90 + 200, height: 160 }, { top: top + 540, height: 180 },
+    ], 340, "outgoing");
+    expect(state(372).photos).toEqual([1, 0, 0]);
+    expect(state(340).photos).toEqual([1, 0, 0]);
+    expect(state(240).photos).toEqual([0.5, 0.5, 0]);
+    expect(state(140).photos).toEqual([0, 1, 0]);
+    expect(state(290).photos).toEqual([0.75, 0.25, 0]);
+  });
+
+  it("keeps the final mobile frame as the photo and last caption scroll away together", () => {
+    const state = (top: number) => atlasScrollState([
+      { top: top - 290, height: 200 }, { top, height: 160 }, { top: top + 250, height: 190 },
+    ], Math.min(340, top + 250 - 32), "outgoing");
+    expect(state(260)).toEqual({ photos: [0, 0.5, 0.5], progress: 0.75 });
+    expect(state(180)).toEqual({ photos: [0, 0, 1], progress: 1 });
+    expect(state(-160)).toEqual({ photos: [0, 0, 1], progress: 1 });
+  });
+
+  it("follows the entering desktop card in either direction", () => {
     const state = (secondTop: number) => atlasScrollState([
       { top: -300, height: 200 }, { top: secondTop, height: 200 }, { top: 1400, height: 300 },
-    ], 800, true);
+    ], 800, "incoming");
     expect(state(800).photos).toEqual([1, 0, 0]);
     expect(state(700).photos).toEqual([0.5, 0.5, 0]);
     expect(state(600).photos).toEqual([0, 1, 0]);
     expect(state(750).photos).toEqual([0.75, 0.25, 0]);
   });
 
-  it("completes the second transition at the bottom of the final card, even when text wraps", () => {
+  it("completes the desktop transition at the bottom of a wrapped caption", () => {
     const state = (top: number) => atlasScrollState([
       { top: -600, height: 100 }, { top: -120, height: 200 }, { top, height: 320 },
-    ], 800, true);
+    ], 800, "incoming");
     expect(state(480)).toEqual({ photos: [0, 0, 1], progress: 1 });
     expect(state(640)).toEqual({ photos: [0, 0.5, 0.5], progress: 0.75 });
     expect(state(800)).toEqual({ photos: [0, 1, 0], progress: 0.5 });

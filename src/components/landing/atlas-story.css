@@ -89,7 +89,8 @@
     grid-template-rows: repeat(3, auto);
     gap: 0;
     --atlas-photo-height: min(38svh, 24rem, 68vw);
-    --atlas-copy-gap: 1.25rem;
+    --atlas-copy-gap: 2rem;
+    --atlas-step-gap: clamp(80px, 11svh, 100px);
   }
   /* The sticky area ends before the last caption. Let the final picture
      scroll away with its caption, without an extra screen of blank paper. */
@@ -125,10 +126,10 @@
   }
   .atlas-story-step { display: block; min-block-size: 0; }
   .atlas-story-step:first-child { padding-top: calc(var(--atlas-photo-height) + var(--atlas-copy-gap)); }
-  .atlas-story-step:not(:last-child) { padding-bottom: var(--atlas-photo-height); }
+  .atlas-story-step:not(:last-child) { padding-bottom: var(--atlas-step-gap); }
   .atlas-story-step + .atlas-story-step { border: 0; }
   .atlas-story-copy {
-    padding: 1rem .125rem 1.15rem; max-inline-size: none;
+    padding: 0 .125rem; max-inline-size: none;
     background-color: var(--color-surface);
   }
   .atlas-story-copy h3 { max-inline-size: 19ch; }
