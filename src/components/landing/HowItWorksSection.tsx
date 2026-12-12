@@ -93,13 +93,15 @@ export default function HowItWorksSection() {
           <p className="section-lead">{content.description}</p>
         </header>
         <div ref={layoutRef} className="atlas-story-layout" data-storyboard-motion={reduced ? "static" : "scroll"}>
-          <div ref={photoRef} className="atlas-story-stage" data-testid="storyboard-visual" aria-hidden="true">
-            {storyScenes.map((scene) => (
-              <div className="atlas-story-layer" data-storyboard-scene={scene.id} key={scene.id}>
-                <ScenePicture scene={scene} decorative />
-              </div>
-            ))}
-            <AtlasRoute />
+          <div className="atlas-story-rail">
+            <div ref={photoRef} className="atlas-story-stage" data-testid="storyboard-visual" aria-hidden="true">
+              {storyScenes.map((scene) => (
+                <div className="atlas-story-layer" data-storyboard-scene={scene.id} key={scene.id}>
+                  <ScenePicture scene={scene} decorative />
+                </div>
+              ))}
+              <AtlasRoute />
+            </div>
           </div>
           <ol className="atlas-story-list" role="list">
             {content.steps.map((step, i) => {

@@ -126,7 +126,7 @@ test("keeps the route inside the photo and spaces mobile cards by the photo heig
   }
 });
 
-test("keeps mobile step text readable throughout both photo overlaps in either direction", async ({ page }) => {
+test("keeps the sticky illustration above outgoing mobile captions in either direction", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "no-preference" });
   await page.setViewportSize({ width: 390, height: 919 });
   await page.goto("/");
@@ -143,6 +143,9 @@ test("keeps mobile step text readable throughout both photo overlaps in either d
           window.scrollTo({ top: window.scrollY + bounds.top - photoBottom + bounds.height * fraction, behavior: "instant" });
           await new Promise<void>(resolve => requestAnimationFrame(() => requestAnimationFrame(() => resolve())));
           const cardBox = el.getBoundingClientRect();
+          const photo = stage.getBoundingClientRect();
+          // A solid card can pass contrast checks while cutting the picture in two.
+          const front = document.elementFromPoint(photo.left + photo.width / 2, photo.bottom - 40);
           const background = getComputedStyle(el).backgroundColor;
           const description = el.querySelector(".atlas-step-description")!;
           const luminance = (color: string) => {
@@ -153,18 +156,41 @@ test("keeps mobile step text readable throughout both photo overlaps in either d
             return r * 0.2126 + g * 0.7152 + b * 0.0722;
           };
           return {
-            offsetError: Math.abs(stage.getBoundingClientRect().bottom - cardBox.top - fraction * cardBox.height),
+            offsetError: Math.abs(photo.bottom - cardBox.top - fraction * cardBox.height),
+            pictureInFront: stage.contains(front),
             opacity: getComputedStyle(el).opacity,
             background,
             contrast: (luminance(background) + 0.05) / (luminance(getComputedStyle(description).color) + 0.05),
           };
         }, overlap);
         expect(sample.offsetError).toBeLessThanOrEqual(1);
+        expect(sample.pictureInFront).toBe(true);
         expect(sample.opacity).toBe("1");
         expect(sample.background).toMatch(/^rgb\(/); // An opaque, not alpha-blended, surface.
         expect(sample.contrast).toBeGreaterThanOrEqual(4.5);
       }
     }
+  }
+});
+
+test("releases the final mobile photo with its caption and no trailing photo-sized gap", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  await page.setViewportSize({ width: 384, height: 776 });
+  await page.goto("/");
+  await expect(page.locator('[data-client-ready="true"]')).toBeAttached();
+  await page.evaluate(() => document.fonts.ready);
+  const last = page.locator('[data-story-card="3"]');
+  for (const top of [295, 155, 225, 295]) {
+    const bounds = await last.evaluate((card, y) => {
+      window.scrollTo({ top: window.scrollY + card.getBoundingClientRect().top - y, behavior: "instant" });
+      const photo = document.querySelector(".atlas-story-stage")!.getBoundingClientRect();
+      const caption = card.getBoundingClientRect();
+      const layout = card.closest(".atlas-story-layout")!.getBoundingClientRect();
+      return { gap: caption.top - photo.bottom, tail: layout.bottom - caption.bottom };
+    }, top);
+    expect(bounds.gap).toBeGreaterThanOrEqual(0);
+    expect(bounds.gap).toBeLessThanOrEqual(32);
+    expect(Math.abs(bounds.tail)).toBeLessThanOrEqual(1);
   }
 });
 

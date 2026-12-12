@@ -29,7 +29,7 @@ describe("atlas storyboard", () => {
       ...original(query), matches: query.includes("prefers-reduced-motion"),
     }));
     render(<HowItWorksSection />);
-    expect(screen.getByTestId("storyboard-visual").parentElement).toHaveAttribute("data-storyboard-motion", "static");
+    expect(screen.getByTestId("storyboard-visual").closest("[data-storyboard-motion]")).toHaveAttribute("data-storyboard-motion", "static");
   });
 
   it("pairs each orchard step with its own artwork distinct from the ambient backdrop", () => {
