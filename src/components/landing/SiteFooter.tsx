@@ -17,7 +17,7 @@ export default function SiteFooter() {
         </div>
 
         <div>
-          <h2 className="site-footer-heading text-sm font-extrabold uppercase tracking-[0.16em]">{content.navigationLabel}</h2>
+          <h2 className="site-footer-heading text-sm font-bold uppercase">{content.navigationLabel}</h2>
           <nav className="mt-5 flex flex-col gap-3" aria-label="Nawigacja w stopce">
             {landingContent.navigation.items.map((item) => (
               <a key={item.target} className="footer-link" href={siteConfig.links[item.target]}>{item.label}</a>
@@ -26,7 +26,7 @@ export default function SiteFooter() {
         </div>
 
         {siteConfig.social.length > 0 && <div>
-          <h2 className="site-footer-heading text-sm font-extrabold uppercase tracking-[0.16em]">{content.socialLabel}</h2>
+            <h2 className="site-footer-heading text-sm font-bold uppercase">{content.socialLabel}</h2>
           <div className="mt-5 flex flex-wrap gap-2">
             {siteConfig.social.map(({ channel, href, label, ariaLabel }) => (
               <a

@@ -24,18 +24,18 @@ export interface LaunchCategory {
 
 export const launchCategory: LaunchCategory = {
   hero: {
-    lead: "Tworzymy mapę lokalnych gospodarstw. Sprawdzisz, co jest dostępne w okolicy, i umówisz odbiór bezpośrednio z gospodarzem.",
+    lead: "Tworzymy mapę lokalnych gospodarstw. Sprawdzisz, kto w okolicy ma świeże warzywa, owoce lub miód. Odbiór ustalisz bezpośrednio z gospodarzem.",
     asset: "ogrod",
     alt: "Gospodyni i jej gościni rozmawiają przy skrzynce świeżo zebranych pomidorów i marchwi.",
   },
   why: [
-    "W sadzie słyszysz, że do szarlotki najlepiej połączyć dwie odmiany. Jedna zachowa kształt, a druga rozpadnie się w mus. Sadowniczka zdradza, jak piecze swoją.",
-    "Następnym razem jedziesz już do kogoś znajomego.",
+    "Przy skrzynce z jabłkami sadowniczka opowiada, jak piecze szarlotkę. Zawsze miesza dwie odmiany. Jedne jabłka kroi w plasterki, drugie praży z cynamonem.",
+    "Za drugim razem witacie się już po imieniu.",
   ],
   storyImages: {
     discovery: {
       desktopSrc: "koszyk-1440.webp", mobileSrc: "koszyk-640.webp",
-      label: "W okolicy", alt: "Kosz warzyw i truskawek na stole w ogrodzie.",
+      label: "W aplikacji", alt: "Kosz warzyw i truskawek na stole w ogrodzie.",
       stepArtwork: {
         desktopSrc: "mapa-960.webp", mobileSrc: "mapa-640.webp",
         alt: "Mężczyzna sprawdza na telefonie położenie sadu zaznaczonego na mapie.",
@@ -58,8 +58,8 @@ export const launchCategory: LaunchCategory = {
       },
     },
   },
-  whoCanJoin: "Na początek zapraszamy gospodarstwa, sady, pasieki, piekarnie i serowarnie. Zgłoszenia nie są jeszcze otwarte. Sposób dołączenia podamy na tej stronie.",
-  availableOffer: "To zależy od miejsca i pory roku. Wiosną możesz trafić na pierwsze rzodkiewki, latem na truskawki i pomidory, a jesienią na jabłka prosto z sadu. W pasiece warto zapytać o miód z ostatniego miodobrania.",
+  whoCanJoin: "Zaprosimy osoby, które prowadzą gospodarstwa, sady, pasieki, piekarnie lub serowarnie. Zgłoszenia nie są jeszcze otwarte. Sposób dołączenia podamy na tej stronie.",
+  availableOffer: "Wiosną szukaj pierwszych rzodkiewek, latem truskawek i pomidorów, a jesienią jabłek prosto z sadu. W pasiekach zapytaj o miód z ostatniego miodobrania.",
   searchTitle: "Mapa lokalnych gospodarstw, sadów i pasiek",
   searchDescription: "Dobre jedzenie zbliża ludzi. Tworzymy mapę lokalnych gospodarstw. Sprawdzisz, gdzie kupić warzywa prosto od rolnika, owoce z sadu i miód z pasieki.",
 };

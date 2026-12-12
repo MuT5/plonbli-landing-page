@@ -57,14 +57,15 @@
 .benefit-card:last-child { padding-right: 0; }
 .benefit-card + .benefit-card { border-left: 1px solid var(--color-border); }
 .benefit-card img { width: clamp(4.5rem, 7vw, 6.8rem); height: auto; flex: none; }
+.benefit-card p { text-wrap: balance; }
 .benefit-card h3 {
   font: 700 clamp(1.2rem, 1.65vw, 1.6rem)/1.2 var(--font-titles);
-  letter-spacing: -.025em;
+  letter-spacing: var(--title-tracking);
 }
 .benefit-card p, .local-places-benefit-card p {
   margin-top: .5rem;
   color: var(--color-ink-muted);
-  font-size: clamp(.95rem, 1.12vw, 1.075rem);
+  font-size: var(--body-size);
   line-height: 1.55;
 }
 .why-story-shell, .local-places-section-shell, .print-layout {
@@ -73,18 +74,23 @@
   gap: 7%;
   align-items: center;
 }
-.why-story-copy { font-size: clamp(1.125rem, 1.45vw, 1.375rem); line-height: 1.6; }
-.why-story-resolution { margin-top: 1rem; color: var(--color-olive); font: italic 400 1.25em/1.35 var(--font-titles); }
+.why-story-heading em { display: block; }
+@media (min-width: 900px) {
+  .why-story-heading .section-title, #for-places-heading { font-size: clamp(2rem, 4vw, 3.5rem); }
+}
+.why-story-copy { max-width: 48ch; font-size: var(--lead-size); line-height: 1.65; }
+.why-story-resolution { margin-top: 1rem; color: var(--color-olive); font: italic 400 1.3em/1.4 var(--font-titles); text-wrap: balance; }
 .places-list { display: grid; gap: 1.25rem; margin-block: 2rem 1rem; }
 .local-places-benefit-card { display: flex; align-items: flex-start; gap: 1rem; }
 .local-places-benefit-card svg { color: var(--color-olive); flex: none; margin-top: .15rem; }
-.local-places-benefit-card h3 { font-weight: 700; font-size: 1.125rem; }
-.local-places-benefit-card p { margin-top: .2rem; }
+.local-places-benefit-card h3 { font-weight: 700; font-size: var(--lead-size); line-height: 1.35; }
+.local-places-benefit-card p { margin-top: .3rem; text-wrap: balance; }
 .places-availability {
   max-width: 46ch;
   border-top: 1px solid var(--color-border);
   margin-top: 1.65rem;
   padding-top: 1.35rem;
+  font-size: var(--body-size);
   line-height: 1.6;
   color: var(--color-ink-muted);
 }
@@ -105,7 +111,6 @@
   margin-inline: auto;
   font-size: clamp(2.5rem, 5vw, 5rem);
 }
-.community em { font-weight: 400; color: var(--color-olive); }
 .community .section-lead { max-width: 48ch; margin: 1.25rem auto .8rem; text-wrap: balance; }
 .community-link {
   display: inline-flex;
@@ -135,7 +140,7 @@
   .places-picture { border-radius: .75rem; }
 }
 @media (max-width: 520px) {
-  .community-link { font-size: .93rem; gap: .45rem; }
+  .community-link { font-size: .9375rem; gap: .45rem; text-wrap: balance; }
   .community .section-title { max-width: 13ch; }
   .community-scene { aspect-ratio: 1.5; }
 }
@@ -172,7 +177,7 @@
 
 
 .print-actions { gap: .75rem 1.65rem; }
-.print-privacy { margin-top: 1.1rem; font-size: .9rem; color: var(--color-ink-muted); line-height: 1.55; }
+.print-privacy { margin-top: 1.1rem; font-size: .9375rem; color: var(--color-ink-muted); line-height: 1.55; }
 .print-preview { position: relative; aspect-ratio: 1.34; margin: 3% 2%; }
 .print-preview img { position: absolute; width: 49%; height: auto; }
 .print-preview img:not(:last-child) { box-shadow: 0 1px 2px #46341424, 0 12px 30px #634d2526; }
@@ -202,7 +207,7 @@
 #faq .space-y-3 > :not([hidden]) ~ :not([hidden]) { margin-block: 0; }
 .faq-item { border-top: 1px solid var(--color-border); background: var(--color-ivory); }
 #faq .space-y-3 > :last-child .faq-item { border-bottom: 1px solid var(--color-border); }
-.faq-item-trigger { gap: 1rem; padding-inline: 0; color: var(--color-ink); font-weight: 700; font-size: clamp(1.1rem, 1.45vw, 1.35rem); }
+.faq-item-trigger { gap: 1rem; padding-inline: 0; color: var(--color-ink); font-weight: 700; font-size: var(--lead-size); line-height: 1.4; text-wrap: balance; }
 .faq-item-trigger:focus-visible { outline: 2px solid var(--color-brand); outline-offset: 2px; }
 .faq-item-trigger:disabled { cursor: default; }
 .faq-item-icon { color: var(--color-brand); background-color: var(--color-surface); }
@@ -223,7 +228,7 @@
   transition-delay: 0s;
 }
 .faq-item-panel-clip { min-height: 0; overflow: hidden; }
-.faq-item-answer { padding-left: 0; max-width: 65ch; }
+.faq-item-answer { max-width: 59ch; font-size: var(--body-size); line-height: 1.65; text-wrap: pretty; }
 
 
 .site-footer { position: relative; background: var(--color-ink); color: var(--color-ivory); }
@@ -238,7 +243,7 @@
   background: url("/branding/motyw-pol-krem.svg") right bottom / contain no-repeat;
   pointer-events: none;
 }
-.site-footer-heading { color: var(--color-brand-soft); }
+.site-footer-heading { color: var(--color-brand-soft); letter-spacing: var(--label-tracking); }
 .site-footer-description { max-width: 36ch; color: var(--color-ivory); }
 .site-footer nav { gap: .1rem; }
 .footer-link { display: flex; align-items: center; min-height: 2.75rem; width: fit-content; color: var(--color-ivory); }

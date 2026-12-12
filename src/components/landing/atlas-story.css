@@ -9,7 +9,7 @@
 }
 
 .atlas-story-heading .section-title { margin-block: .65rem .8rem; }
-.atlas-story-heading .section-lead { max-inline-size: 55ch; }
+.atlas-story-heading .section-lead { max-inline-size: 55ch; text-wrap: balance; }
 .atlas-story-layout {
   display: grid;
   grid-template-columns: minmax(0, 1.08fr) minmax(0, .92fr);
@@ -61,12 +61,12 @@
 .atlas-static-frame { display: none; }
 .atlas-story-copy { max-inline-size: 32rem; padding-block: 1.25rem; }
 .atlas-step-index {
-  display: flex; align-items: center; gap: .55rem; margin: 0 0 .9rem;
-  color: var(--color-ink-muted); font-size: .9rem; letter-spacing: .025em; font-weight: 700;
+  display: flex; align-items: center; gap: .55rem; margin: 0 0 .75rem;
+  color: var(--color-olive); font-size: .9375rem; letter-spacing: .015em; font-weight: 700;
 }
 .atlas-step-number {
   display: inline-flex; flex: none; align-items: center; gap: .55rem;
-  color: var(--color-brand); font-size: .9rem; font-weight: 700; font-variant-numeric: tabular-nums;
+  color: var(--color-brand); font-variant-numeric: tabular-nums;
 }
 .atlas-step-number::after {
   content: ""; inline-size: .24rem; block-size: .24rem; border-radius: 50%;
@@ -76,11 +76,11 @@
 .atlas-story-copy h3 {
   max-inline-size: 17ch; margin: 0; color: var(--color-ink);
   font-family: var(--font-titles); font-weight: 700;
-  font-size: clamp(1.875rem, 3vw, 3.1rem); letter-spacing: -.022em; line-height: 1.1;
+  font-size: clamp(1.625rem, 1.375rem + 1.25vw, 2.75rem); letter-spacing: var(--title-tracking); line-height: 1.18;
 }
 .atlas-step-description {
-  max-inline-size: 41ch; margin: 1.05rem 0 0; color: var(--color-ink-muted);
-  font-size: clamp(1.0625rem, 1.35vw, 1.2rem); line-height: 1.5;
+  max-inline-size: 40ch; margin: .85rem 0 0; color: var(--color-ink-muted);
+  font-size: var(--lead-size); line-height: 1.55; text-wrap: balance;
 }
 
 @media (max-width: 899px) {

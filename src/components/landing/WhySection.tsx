@@ -10,7 +10,9 @@ export default function WhySection() {
         <Reveal className="why-story-shell">
           <div className="why-story-heading">
             <p className="eyebrow">{content.eyebrow}</p>
-            <h2 className="section-title mt-5">{content.title}</h2>
+            <h2 className="section-title mt-5">
+              {content.title} <em>{content.emphasis}</em>
+            </h2>
           </div>
 
           <div className="why-story-copy">

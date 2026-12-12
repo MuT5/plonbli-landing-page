@@ -92,6 +92,7 @@ export interface LandingContent {
   readonly why: Readonly<{
     eyebrow: string;
     title: string;
+    emphasis: string;
     paragraphs: readonly string[];
   }>;
   readonly howItWorks: Readonly<{

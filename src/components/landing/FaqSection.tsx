@@ -24,7 +24,7 @@ function FaqItem({ item }: FaqItemProps) {
           <button
             id={questionId}
             type="button"
-            className="faq-item-trigger flex min-h-16 w-full cursor-pointer items-center justify-between gap-5 bg-transparent px-5 py-4 text-left text-xl text-[var(--color-olive)] sm:px-6 sm:text-2xl"
+            className="faq-item-trigger flex min-h-16 w-full cursor-pointer items-center justify-between bg-transparent py-4 text-left"
             aria-controls={answerId}
             aria-expanded={isExpanded}
             disabled={!clientReady}
@@ -46,7 +46,7 @@ function FaqItem({ item }: FaqItemProps) {
           aria-hidden={!isExpanded}
         >
           <div className="faq-item-panel-clip">
-            <div className="faq-item-answer px-5 pb-6 pr-14 text-base leading-7 text-[var(--color-ink-muted)] sm:px-6 sm:text-lg sm:leading-8">
+            <div className="faq-item-answer pb-6 text-[var(--color-ink-muted)] sm:pr-12">
               {item.answer}
             </div>
           </div>
@@ -61,7 +61,7 @@ export default function FaqSection() {
 
   return (
     <section id="faq" className="section-space" tabIndex={-1} aria-labelledby="faq-title">
-      <div className="site-container grid gap-12 lg:grid-cols-[.72fr_1.28fr] lg:gap-20">
+      <div className="site-container grid gap-8 lg:grid-cols-[.72fr_1.28fr] lg:gap-20">
         <Reveal className="lg:sticky lg:top-28">
           <p className="eyebrow">{content.eyebrow}</p>
           <h2 id="faq-title" className="section-title mt-5">{content.title}</h2>
