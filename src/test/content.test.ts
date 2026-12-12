@@ -9,6 +9,7 @@ import type { CtaContent } from "@/types/landing";
 const ctas: readonly CtaContent[] = [
   landingContent.hero.primaryCta,
   landingContent.forLocalPlaces.cta,
+  landingContent.forLocalPlaces.faqCta,
 ];
 
 describe("landing content contract", () => {
@@ -18,7 +19,8 @@ describe("landing content contract", () => {
     expect(landingContent.hero.title).toBe("Dobre jedzenie zbliża ludzi.");
     expect(landingContent.hero.titleLines).toEqual(["Dobre jedzenie", "zbliża ludzi."]);
     expect(landingContent.hero.primaryCta.target).toBe("howItWorks");
-    expect(landingContent.forLocalPlaces.cta.target).toBe("faq");
+    expect(landingContent.forLocalPlaces.cta.target).toBe("materials");
+    expect(landingContent.forLocalPlaces.faqCta.target).toBe("faq");
     expect(JSON.stringify(landingContent)).not.toMatch(/newsletter|lista-oczekujacych|powiadom mnie|zostaw.{0,12}e-mail/i);
   });
 

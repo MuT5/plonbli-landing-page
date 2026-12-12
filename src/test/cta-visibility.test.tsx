@@ -32,6 +32,21 @@ describe("discovery CTA visibility", () => {
     expect(container.querySelector('a[href*="beta" i], a[href*="app.odswoich.pl" i], a[href*="plonbli" i]')).toBeNull();
   });
 
+  it("takes farmers to the materials first and closes the story with the shared table", () => {
+    const { container } = render(<App />);
+    const actions = container.querySelectorAll("#dla-lokalnych-miejsc a");
+    expect(actions[0]).toHaveAccessibleName("Przygotuj materiały na targ");
+    expect(actions[0]).toHaveAttribute("href", "#materialy");
+    expect(actions[1]).toHaveAttribute("href", "#faq");
+
+    const finale = within(container.querySelector<HTMLElement>("#faq + .community")!);
+    expect(finale.getByRole("heading")).toHaveAccessibleName("Przy stole jest miejsce.");
+    expect(finale.getByRole("img")).toHaveAttribute("srcset", expect.stringContaining("stol-1440"));
+    const group = finale.getByRole("link", { name: /Telegramie/ });
+    expect(group).toHaveAttribute("href", "https://t.me/OdSwoich");
+    expect(group).toHaveAttribute("rel", "noopener noreferrer");
+  });
+
   it("offers both print formats directly in the materials section", () => {
     const { container } = render(<App />);
     const materials = within(container.querySelector<HTMLElement>("#materialy")!);

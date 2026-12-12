@@ -398,7 +398,7 @@ test("switches the ambient artwork as readers reach each chapter", async ({ page
 
   const sequence = page.getByTestId("ambient-story-sequence");
   await expect(sequence).toHaveAttribute("data-ambient-story-active", "discovery");
-  const scenes = { discovery: "koszyk", offer: "furtka", contact: "stol" };
+  const scenes = { discovery: "koszyk", offer: "furtka", contact: "chleb" };
   for (const [scene, artwork] of Object.entries(scenes)) {
     const chapter = page.locator(`[data-ambient-story-chapter="${scene}"]`);
     await chapter.evaluate(element => element.scrollIntoView({ block: "center", behavior: "instant" }));

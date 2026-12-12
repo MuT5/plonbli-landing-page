@@ -58,6 +58,7 @@ export default function HowItWorksSection() {
       if (!stage.clientHeight) return;
       const result = atlasScrollState(copies.map((el) => el.getBoundingClientRect()), window.innerHeight, mobile.matches);
       layers.forEach((el, i) => { el.style.opacity = String(result.photos[i]); });
+      stage.style.setProperty("--illustration-drift", (result.progress * 2.4 - 1.2) + "%");
       stage.style.setProperty("--atlas-route-remaining", String(0.92 * (1 - result.progress)));
     };
     const queue = () => { if (onScreen && !frame) frame = window.requestAnimationFrame(draw); };
@@ -79,6 +80,7 @@ export default function HowItWorksSection() {
       window.removeEventListener("resize", queue);
       layers.forEach((el) => el.style.removeProperty("opacity"));
       stage.style.removeProperty("--atlas-route-remaining");
+      stage.style.removeProperty("--illustration-drift");
     };
   }, [reduced]);
 

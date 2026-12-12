@@ -34,6 +34,18 @@ nav a{color:var(--ink);text-underline-offset:4px}nav .back{font-size:14px;font-w
 .tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
 .tabs button{font-size:14px}
 .row .count{white-space:nowrap;flex-shrink:0}
+.sampleBtn{flex-wrap:wrap}
+#sample{background:var(--green);border:1px solid #cbd9b7;color:var(--ink);font-size:13px;padding:8px 12px;min-height:40px}
+#sample:hover{background:#e2edca}
+#sample svg{width:17px;height:17px;stroke:currentColor;fill:none;stroke-width:1.75}
+.example-banner{width:100%;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;padding:14px 16px;border:1px solid #e8d7a2;background:var(--cream);border-radius:12px}
+.example-banner div{flex:1 1 190px}
+.example-banner p{margin-top:4px;text-align:left;color:var(--muted);font-size:13px}
+.example-banner button{font-size:13px;padding-inline:12px;min-height:44px}
+.example-open .panel{cursor:default;opacity:.62}
+.example-open .controls,.example-open .switch,.example-open #output{display:none}
+@media(max-width:860px){.example-banner button{width:100%}.example-open .tools{display:none}}
+@media print{body.example-open main,body.example-open .sheet{display:none!important}body.example-open:after{content:"To przykład. Wróć do swojego projektu, aby go wydrukować."}}
 .hint,.tips,.notice,.foot small{overflow-wrap:anywhere}
 @media(scripting:none){.tools,main,.mobile{display:none}noscript{display:block;max-width:45rem;padding:2rem;margin:auto}}
 button,input,textarea,select{touch-action:manipulation}
@@ -52,7 +64,10 @@ button:hover:not(:disabled){filter:brightness(.97)}
 <div class="tabs" role="group" aria-label="Rodzaj wydruku"><button data-mode="sign" aria-pressed="true">Tabliczka</button><button data-mode="flyer" aria-pressed="false">Ulotka × 4</button><button data-mode="list" aria-pressed="false">Cennik</button><button data-mode="tags" aria-pressed="false">Cenówki × 6</button></div>
 
 <div class="box">
-<div class="sampleBtn"><h2 id="title">Twoje stoisko</h2></div>
+<div class="sampleBtn"><h2 id="title">Twoje stoisko</h2>
+<button id="sample" type="button" aria-controls="exampleNotice sheet" aria-expanded="false">
+<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg>
+Pokaż przykład</button></div>
 <label class="check" style="margin-top:9px"><input type="checkbox" id="blank">Puste pola do wpisania długopisem</label>
 <div id="fields">
 <div class="field"><div class="row"><label for="name">Nazwa gospodarstwa</label><span class="count" id="ncount"></span></div><input id="name" maxlength="60" placeholder="Nazwa widoczna na wydruku" autocomplete="off"></div>
@@ -76,7 +91,13 @@ button:hover:not(:disabled){filter:brightness(.97)}
 <div class="foot"><small>Chcesz wrócić do edycji? Zapisz projekt na urządzeniu.</small><button class="text" id="help" aria-controls="guide" aria-expanded="false">Instrukcja</button></div>
 <div class="box" id="guide" hidden><p><strong>Wydruk A4</strong></p><p class="hint">Pobierz PDF lub drukuj z przeglądarki. Ulotki i cenówki wytnij po znacznikach. Ustaw orientację pionową, skalę 100% i brak marginesów. Wyłącz nagłówki i stopki. Projekt ma własne marginesy.</p><p class="hint">Cennik i cenówki korzystają z tych samych nazw i cen. Zmiana widoku zachowuje wszystkie wpisy. Wypełnij pola ceną z jednostką, np. 8 zł/kg.</p><p class="hint">Do następnej edycji zachowaj plik JSON. Obejmuje wszystkie wpisy, także te chwilowo ukryte. PDF i PNG zawierają wyłącznie widoczny wydruk.</p></div>
 </section>
-<section class="preview"><div class="row caption"><span id="format">A4 • 210 × 297 mm</span><div class="switch" aria-label="Kolor wydruku" role="group"><button aria-pressed="true" id="color">Kolor</button><button aria-pressed="false" id="mono">Mono</button></div></div>
+<section class="preview" aria-label="Podgląd i druk">
+<div id="exampleNotice" class="example-banner" hidden>
+  <div id="exampleInfo"><strong>Przykład: Sad pod Lipą</strong>
+  <p>To fikcyjne dane. Twój projekt pozostał bez zmian.</p></div>
+  <button id="closeExample" class="primary" type="button" aria-describedby="exampleInfo">Wróć do projektu</button>
+</div>
+<div class="row caption"><span id="format">A4 • 210 × 297 mm</span><div class="switch" aria-label="Kolor wydruku" role="group"><button aria-pressed="true" id="color">Kolor</button><button aria-pressed="false" id="mono">Mono</button></div></div>
 <div class="sheet" id="sheet" role="region" aria-label="Podgląd wydruku"></div>
 <div class="controls"><button id="pdf" class="primary">Pobierz PDF</button><button id="print">Drukuj</button><button id="png">Pobierz PNG</button></div><p id="output" class="notice"></p>
 </section></main>

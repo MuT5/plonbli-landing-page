@@ -96,8 +96,8 @@ describe("ambient story sequence", () => {
     expect(scenes).toHaveLength(1);
     expect(scenes[0]).toHaveAttribute("data-ambient-story-scene", "contact");
     expect(source).toHaveAttribute("media", "(min-width: 1024px)");
-    expect(source).toHaveAttribute("srcset", storyUrl("stol-1440.webp"));
-    expect(image).toHaveAttribute("src", storyUrl("stol-640.webp"));
+    expect(source).toHaveAttribute("srcset", storyUrl("chleb-1440.webp"));
+    expect(image).toHaveAttribute("src", storyUrl("chleb-640.webp"));
     expect(image).toHaveAttribute("loading", "lazy");
     expect(image).toHaveAttribute("fetchpriority", "low");
     expect(image).toHaveAttribute("alt", "");

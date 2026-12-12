@@ -3,6 +3,17 @@ const $=id=>document.getElementById(id);
 const modes={sign:'Tabliczka',flyer:'Ulotka',list:'Cennik',tags:'Cenowki'};
 const initial=()=>({version:1,mode:'sign',mono:false,blank:false,art:'field',name:'',products:'',place:'',qr:'home',rows:[['',''],['',''],['','']]});
 let state=initial(),xml='',timer,qr='',issues=[],dirty=false;
+let showingExample=false;
+const orchardExample={
+ ...initial(),art:'03',name:'Sad pod Lipą',
+ products:'Szare renety na szarlotkę, gruszki konferencje i świeżo tłoczony sok jabłkowy.',
+ place:'W soboty od 8 do 12 na targu pod ratuszem, przy stoisku nr 3.',
+ rows:[
+  ['Szara reneta','6 zł/kg'],['Jabłka ligol','5 zł/kg'],
+  ['Gruszki konferencje','8 zł/kg'],['Śliwki węgierki','7 zł/kg'],
+  ['Sok jabłkowy','12 zł/l'],['Suszone jabłka','9 zł/100 g']
+ ]
+};
 const home='https://odswoich.pl';
 const msg=s=>{clearTimeout(timer);$('feedback').textContent=s;timer=setTimeout(()=>$('feedback').textContent='',3500)};
 const keys=['name','products','place','qr','art'];
@@ -47,8 +58,8 @@ function linesFor(text,f,w,sz,sp=0){
  }
  if(row.length)add();return result
 }
-function draw(){
- const mono=state.mono,ink=mono?'#000':'#223A28',olive=mono?'#000':'#4D6732',rule=mono?'#999':'#A6B799',gold=mono?'#222':'#DEA522',blank=state.blank,code=!!qr;
+function draw(project=state){
+ const mono=project.mono,ink=mono?'#000':'#223A28',olive=mono?'#000':'#4D6732',rule=mono?'#999':'#A6B799',gold=mono?'#222':'#DEA522',blank=project.blank,code=!!qr;
  let a=['<svg xmlns="http://www.w3.org/2000/svg" width="210mm" height="297mm" viewBox="0 0 2100 2970" role="img" aria-label="Wydruk A4, Od Swoich.pl"><title>Od Swoich.pl</title>'];
  function rect(x,y,w,h,c){a.push('<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" fill="'+c+'"/>')}
  function logo(x,y,w){const z=w/(1629.99694-96);a.push('<g transform="translate('+x+' '+y+') scale('+z+') translate(-48 -48)">'+resources[mono?'black':'color']+'</g>')}
@@ -72,12 +83,11 @@ function draw(){
  }
  function codeAt(x,y,w){if(code)a.push(qr.replace('<svg ','<svg x="'+x+'" y="'+y+'" width="'+w+'" height="'+w+'" '))}
  function writing(x,y,w,h,n){for(let i=1;i<=n;i++)rect(x,y+h*i/n,w,2.7,rule)}
- const value=id=>blank?'':state[id].trim();
+ const value=id=>blank?'':project[id].trim();
  let name=value('name'),products=value('products'),place=value('place');
- let records=blank?[]:state.rows.filter(r=>r.some(x=>x.trim()));
- const qty=records.length;
+ let records=blank?[]:project.rows.filter(r=>r.some(x=>x.trim()));
  rect(0,0,2100,2970,'#fff');
- if(state.mode==='flyer'){
+ if(project.mode==='flyer'){
   // One A4 sheet, quartered at 105 mm and 148.5 mm. Only the crop marks
   // occupy the margins; no part of the text or QR touches the cut.
   for(const x of [44,1025,2006])rect(x,1484,50,2,rule);
@@ -86,10 +96,10 @@ function draw(){
    const x=(i%2)*1050, y=Math.floor(i/2)*1485;
    a.push('<g transform="translate('+x+' '+y+')">');
    logo(80,87,540);
-   if(!mono && state.art==='field'){
+   if(!mono && project.art==='field'){
     a.push('<g transform="translate(714 57) scale(.28) translate(-200 -205)">'+resources.field+'</g>');
-   }else if(!mono&&resources.art[state.art]){
-    a.push('<image x="780" y="41" width="192" height="192" href="'+resources.art[state.art]+'"/>');
+   }else if(!mono&&resources.art[project.art]){
+    a.push('<image x="780" y="41" width="192" height="192" href="'+resources.art[project.art]+'"/>');
    }
    rect(80,249,890,4,gold);
    if(name)block(name,80,274,890,205,83,'S',ink,'start',3);
@@ -107,7 +117,7 @@ function draw(){
    codeAt(721,1150,252);
    a.push('</g>');
   }
- }else if(state.mode==='tags'){
+ }else if(project.mode==='tags'){
   const W=923,H=894;
   for(let i=0;i<6;i++){
    let x=112+(i%2)*953,y=113+Math.floor(i/2)*925;
@@ -132,14 +142,14 @@ function draw(){
   }
  }else{
   logo(132,133,984);
-  if(!mono && state.art==='field'){
+  if(!mono && project.art==='field'){
    a.push('<g transform="translate(1445 60) scale(0.60) translate(-200 -205)">'+resources.field+'</g>')
-  }else if(!mono&&resources.art[state.art]){
-   a.push('<image x="1550" y="52" width="400" height="400" href="'+resources.art[state.art]+'"/>')
+  }else if(!mono&&resources.art[project.art]){
+   a.push('<image x="1550" y="52" width="400" height="400" href="'+resources.art[project.art]+'"/>')
   }else block('PROJEKT SPOŁECZNY',1220,165,742,120,44,'B',olive,'end',1,3.8);
   rect(130,447,1840,7,gold);
   const title=(s,y)=>block(s,134,y,1840,85,51,'B',olive,'start',1,5.2);
-  if(state.mode==='sign'){
+  if(project.mode==='sign'){
    title('NASZE GOSPODARSTWO',517);
    if(name)block(name,126,616,1845,420,202,'S',ink,'start',3);
    else writing(134,595,1829,399,2);
@@ -172,8 +182,7 @@ function draw(){
   codeAt(1552,2407,421)
  }
  a.push('</svg>');
- xml=a.join('');
- $('sheet').innerHTML=xml;
+ return a.join('');
 }
 function update(){
  const s=state;
@@ -188,7 +197,7 @@ function update(){
  $('format').textContent=s.mode==='tags'?'A4 • 6 cenówek':s.mode==='flyer'?'A4 • 4 ulotki A6':'A4 • 210 × 297 mm';
  $('use').textContent=s.mode==='tags'?'Wytnij po znacznikach. Niewypełnione cenówki możesz uzupełnić ręcznie.':'Ceny wpisuj razem z jednostką, np. 8 zł/kg. Te same wpisy trafią na cenówki.';
  for(const id of ['name','products','place'])$(id==='place'?'acount':id==='name'?'ncount':'pcount').textContent=$(id).value.length+' / '+$(id).maxLength;
- issues=[];dest();draw();
+ issues=[];dest();xml=draw();$('sheet').innerHTML=xml;
  const issue=issues[0]||'';
  $('errors').textContent=issue;$('errors').hidden=!issue;
  document.body.classList.toggle('invalid',!!issue);
@@ -212,7 +221,41 @@ $('blank').onchange=()=>{state.blank=$('blank').checked;changed()};
 $('add').onclick=()=>{if(state.rows.length<6){state.rows.push(['','']);buildRows();changed();$('prod'+(state.rows.length-1)).focus()}};
 for(const b of document.querySelectorAll('[data-mode]'))b.onclick=()=>{state.mode=b.dataset.mode;update()};
 for(const k of ['mono','color'])$(k).onclick=()=>{state.mono=k==='mono';changed()};
-$('proof').onclick=()=>proof(true);$('edit').onclick=()=>proof(false);
+// The example has a separate preview. Never load sample data into the
+// project, the editable fields, or the document used for downloads.
+function showExample(open){
+ if(showingExample===open)return;
+ showingExample=open;
+ document.body.classList.toggle('example-open',open);
+ document.querySelector('.panel').inert=open;
+ for(const id of ['clear','load','save','proof'])$(id).disabled=open;
+ $('exampleNotice').hidden=!open;
+ $('sample').setAttribute('aria-expanded',String(open));
+ proof(open);
+ if(open){
+  const example={...orchardExample,mode:state.mode};
+  const details=['list','tags'].includes(example.mode)
+   ?example.rows.map(row=>row.join(': ')).join(', '):example.products;
+  const location=example.mode==='tags'?'':example.place;
+  qr=brandQR(home);
+  issues=[];
+  $('sheet').innerHTML=draw(example);
+  $('sheet').querySelector('svg').setAttribute('aria-label',
+   'Przykładowy wydruk. '+example.name+'. '+details+' '+location);
+  $('closeExample').focus({preventScroll:true});
+ }else{
+  update();
+  $('sample').focus({preventScroll:true});
+  $('sample').scrollIntoView({block:'nearest'});
+ }
+}
+$('sample').onclick=()=>showExample(true);
+$('closeExample').onclick=()=>showExample(false);
+document.addEventListener('keydown',event=>{
+ if(showingExample&&event.key==='Escape'){event.preventDefault();showExample(false)}
+});
+$('proof').onclick=()=>proof(true);
+$('edit').onclick=()=>showingExample?showExample(false):proof(false);
 $('clear').onclick=()=>{if(confirmReplace()){apply({...initial(),mode:state.mode,mono:state.mono});dirty=false;proof(false)}};
 $('help').onclick=()=>{$('guide').hidden=!$('guide').hidden;$('help').setAttribute('aria-expanded',!$('guide').hidden);if(!$('guide').hidden)$('guide').scrollIntoView({block:'nearest'})};
 $('save').onclick=()=>{download(new Blob([JSON.stringify(state,null,2)],{type:'application/json'}),'json');dirty=false;msg('Projekt do edycji zapisano jako plik JSON.')};
@@ -225,7 +268,7 @@ $('file').onchange=async e=>{
  catch{msg('Wybierz plik JSON zapisany w tym generatorze.')}
 };
 async function get(id,make){
- if(issues.length)return;
+ if(showingExample||issues.length)return;
  const b=$(id),label=b.textContent;b.disabled=true;b.textContent='Zapisywanie…';
  try{download(await make(xml),id)}catch(err){console.error(err);msg('Eksport się nie udał. Wybierz Drukuj i zapisz jako PDF.')}
  finally{b.textContent=label;b.disabled=!!issues.length}
@@ -240,7 +283,7 @@ $('png').onclick=()=>get('png',async svg=>{
  return await new Promise((ok,fail)=>cv.toBlob(b=>b?ok(b):fail(),'image/png'))
  }finally{URL.revokeObjectURL(src)}
 });
-$('print').onclick=()=>{if(!issues.length)window.print()};
+$('print').onclick=()=>{if(!showingExample&&!issues.length)window.print()};
 const formats = new Map([['ulotka','flyer'],['tabliczka','sign'],['cenowki','tags'],['cennik','list']]);
 state.mode=formats.get(new URLSearchParams(location.search).get('format'))??'sign';
 apply(state);

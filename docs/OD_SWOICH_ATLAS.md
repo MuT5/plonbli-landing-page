@@ -15,7 +15,7 @@ The public site explains a **planned** map of local farms and direct pickup. The
 
 Source: the local **OdSwoich-branding-v5.2.zip** kit. Retain the kit outside version control. Do not copy the full archive into `public` or `dist`. Only the reviewed assets from `scripts/public-assets.mjs` are copied alongside Vite output.
 
-The illustrations in `src/assets/story/` are delivery derivatives: garden (`ogrod`), orchard detail (`skrzynka`), orchard meeting (`sad`), apiary (`pasieka`), ambient details (`koszyk`, `furtka`, `stol`), hand-painted produce and print previews. The approved art is illustrative and does not identify real partners. Foreground images use AVIF and WebP. Small cutouts and the print previews use WebP.
+The illustrations in `src/assets/story/` are delivery derivatives: garden (`ogrod`), orchard detail (`skrzynka`), orchard meeting (`sad`), apiary (`pasieka`), ambient details (`koszyk`, `furtka`, `chleb`), the shared-table finale (`stol`), hand-painted produce and print previews. The closing invitation uses the confirmed Telegram group URL from site configuration. The approved art is illustrative and does not identify real partners. Foreground images use AVIF and WebP. Small cutouts and the print previews use WebP.
 
 One additional illustration was created using built-in ImageGen, referencing the kit's `02-sad-jablkowy.png`. Its responsive files are `src/assets/story/mapa-{640,960}.{avif,webp}`. The phone is illustrative, not a screenshot of the beta. Original generation prompt:
 
@@ -23,7 +23,7 @@ One additional illustration was created using built-in ImageGen, referencing the
 
 ## Print tools
 
-`public/na-targ/` is a standalone editor adapted from the kit. Use `/na-targ/` for an A4 sign, `?format=ulotka` for four A6 flyers on A4, `?format=cennik` for prices and `?format=cenowki` for six labels. The editor has no network submission. Projects can be exported and restored as local JSON. The optional QR code points only to the public homepage.
+`public/na-targ/` is a standalone editor adapted from the kit. Use `/na-targ/` for an A4 sign, `?format=ulotka` for four A6 flyers on A4, `?format=cennik` for prices and `?format=cenowki` for six labels. Each format offers a read-only “Pokaż przykład” preview that preserves the draft. Return via “Wróć do projektu”, Escape or the mobile editing button. The editor has no network submission. Projects can be exported and restored as local JSON. The optional QR code points only to the public homepage.
 
 The editor loads its own artwork, QR and vector PDF resources, not the landing bundle. The print previews on the homepage are static examples. Keep PDF/PNG generation local. Never replace the reviewed files with an unreviewed full-kit demo.
 

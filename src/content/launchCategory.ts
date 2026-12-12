@@ -50,8 +50,8 @@ export const launchCategory: LaunchCategory = {
       },
     },
     contact: {
-      desktopSrc: "stol-1440.webp", mobileSrc: "stol-640.webp",
-      label: "Bez pośredników", alt: "Cztery osoby przy wspólnym stole w ogrodzie.",
+      desktopSrc: "chleb-1440.webp", mobileSrc: "chleb-640.webp",
+      label: "Bez pośredników", alt: "Kobieta kroi chleb podczas rozmowy przy stole w wiejskiej kuchni.",
       stepArtwork: {
         desktopSrc: "sad-960.webp", mobileSrc: "sad-640.webp",
         alt: "Sadowniczka pokazuje jabłko mężczyźnie z wiklinowym koszem.",

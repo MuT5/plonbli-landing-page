@@ -12,7 +12,7 @@ export type SiteLinkKey =
 
 export type SocialChannel = "telegramChannel" | "telegramGroup" | "instagram" | "facebook" | "x" | "youtube";
 
-export type LandingCtaId = "hero-how-it-works" | "for-local-places-faq";
+export type LandingCtaId = "hero-how-it-works" | "for-local-places-print" | "for-local-places-faq";
 
 export type LandingIconName =
   | "map-pin"
@@ -109,7 +109,9 @@ export interface LandingContent {
     title: string;
     description: string;
     benefits: readonly BenefitItem[];
+    availability: string;
     cta: CtaContent;
+    faqCta: CtaContent;
     imageAlt: string;
   }>;
   readonly materials: Readonly<{
@@ -125,6 +127,13 @@ export interface LandingContent {
     title: string;
     description: string;
     items: readonly FaqItem[];
+  }>;
+  readonly community: Readonly<{
+    title: string;
+    emphasis: string;
+    description: string;
+    linkLabel: string;
+    imageAlt: string;
   }>;
   readonly footer: Readonly<{
     description: string;

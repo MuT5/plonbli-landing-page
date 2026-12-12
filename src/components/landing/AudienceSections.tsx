@@ -47,13 +47,19 @@ export function ForLocalPlacesSection() {
               </article>
             ))}
           </div>
-          <CtaLink content={places.cta} />
+          <p className="places-availability">{places.availability}</p>
+          <div className="places-actions">
+            <CtaLink content={places.cta} />
+            <CtaLink content={places.faqCta} />
+          </div>
         </Reveal>
-        <picture className="places-picture">
-          <source type="image/avif" srcSet={imageSet("pasieka", [640, 1280], "avif")} sizes={sizes} />
-          <img src={storyUrl("pasieka-640.webp")} srcSet={imageSet("pasieka", [640, 1280], "webp")} sizes={sizes}
-            alt={places.imageAlt} loading="lazy" decoding="async" width="1280" height="905" />
-        </picture>
+        <Reveal className="places-picture watercolor">
+          <picture>
+            <source type="image/avif" srcSet={imageSet("pasieka", [640, 1280], "avif")} sizes={sizes} />
+            <img src={storyUrl("pasieka-640.webp")} srcSet={imageSet("pasieka", [640, 1280], "webp")} sizes={sizes}
+              alt={places.imageAlt} loading="lazy" decoding="async" width="1280" height="905" />
+          </picture>
+        </Reveal>
       </div>
     </section>
   );

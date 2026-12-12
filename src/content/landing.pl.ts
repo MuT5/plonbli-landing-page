@@ -76,7 +76,9 @@ const rawLandingContent = (category: LaunchCategory) => ({
       { id: "direct", icon: "message-circle", title: "Bezpośredni kontakt", description: "Odpowiesz na pytania i umówisz się na odbiór. Bez prowizji." },
     ],
     imageAlt: "Pszczelarz pokazuje gościowi ramkę z ula w kwitnącym sadzie.",
-    cta: { id: "for-local-places-faq", label: "Pytania o dołączenie", ariaLabel: "Pytania o dołączenie", target: "faq", variant: "text" },
+    availability: "Mapę jeszcze tworzymy. Już dziś możesz przygotować tabliczkę lub ulotki na swoje stoisko.",
+    cta: { id: "for-local-places-print", label: "Przygotuj materiały na targ", ariaLabel: "Przygotuj materiały na targ", target: "materials", variant: "primary" },
+    faqCta: { id: "for-local-places-faq", label: "Pytania o dołączenie", ariaLabel: "Pytania o dołączenie", target: "faq", variant: "text" },
   },
   materials: {
     eyebrow: "Materiały do druku",
@@ -109,6 +111,13 @@ const rawLandingContent = (category: LaunchCategory) => ({
       },
       { id: "available-products", question: "Jakie produkty znajdę na mapie?", answer: category.availableOffer },
     ],
+  },
+  community: {
+    title: "Przy stole jest",
+    emphasis: "miejsce.",
+    description: "Znasz sad, pasiekę albo gospodarstwo, do którego lubisz wracać? Opowiedz nam o tym miejscu.",
+    linkLabel: "Dołącz do rozmowy na Telegramie",
+    imageAlt: "Cztery osoby śmieją się i rozmawiają przy wspólnym posiłku pod jabłonią.",
   },
   footer: {
     description: "Dobre jedzenie zbliża ludzi. Łączymy miasto i wieś.",

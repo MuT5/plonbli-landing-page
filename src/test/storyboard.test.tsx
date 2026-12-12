@@ -37,7 +37,7 @@ describe("atlas storyboard", () => {
     for (const [id, step, background] of [
       ["discovery", "mapa", "koszyk"],
       ["offer", "skrzynka", "furtka"],
-      ["contact", "sad", "stol"],
+      ["contact", "sad", "chleb"],
     ] as const) {
       const mobile = storyUrl(`${step}-640.webp`);
       const still = container.querySelector(`[data-static-scene="${id}"]`)!;

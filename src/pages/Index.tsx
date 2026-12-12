@@ -2,6 +2,7 @@ import { MotionConfig } from "framer-motion";
 
 import { ForLocalPlacesSection, ForLocalsSection } from "@/components/landing/AudienceSections";
 import { AmbientStoryChapter, AmbientStorySequence } from "@/components/landing/AmbientStorySequence";
+import CommunitySection from "@/components/landing/CommunitySection";
 import FaqSection from "@/components/landing/FaqSection";
 import HeroSection from "@/components/landing/HeroSection";
 import HowItWorksSection from "@/components/landing/HowItWorksSection";
@@ -38,6 +39,7 @@ export default function Index() {
             </AmbientStoryChapter>
           </AmbientStorySequence>
           <FaqSection />
+          <CommunitySection />
         </main>
         <SiteFooter />
       </div>

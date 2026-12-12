@@ -34,6 +34,9 @@
 .atlas-story-stage { background: #000; }
 .atlas-story picture, .atlas-story picture img { display: block; width: 100%; height: 100%; }
 .atlas-story picture img { object-fit: cover; }
+@media (prefers-reduced-motion: no-preference) {
+  .atlas-story-layer picture { transform: translateY(var(--illustration-drift, 0%)) scale(1.03); }
+}
 .atlas-story-layer[data-storyboard-scene="contact"] img,
 .atlas-static-frame[data-static-scene="contact"] img { object-position: 60% 50%; }
 
